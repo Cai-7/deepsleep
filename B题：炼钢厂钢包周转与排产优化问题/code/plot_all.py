@@ -89,6 +89,8 @@ def despine(ax: plt.Axes, grid_axis: str | None = "y") -> None:
 
 
 def save_fig(fig: plt.Figure, names: list[str], lang: str) -> list[Path]:
+    import os
+    import time
     out_dir = FIG_ROOT / lang
     out_dir.mkdir(parents=True, exist_ok=True)
     saved: list[Path] = []
@@ -96,9 +98,21 @@ def save_fig(fig: plt.Figure, names: list[str], lang: str) -> list[Path]:
         pdf_p = out_dir / f"{name}.pdf"
         svg_p = out_dir / f"{name}.svg"
         png_p = out_dir / f"{name}.png"
-        fig.savefig(pdf_p, bbox_inches="tight", facecolor="white")
-        fig.savefig(svg_p, bbox_inches="tight", facecolor="white")
-        fig.savefig(png_p, dpi=300, bbox_inches="tight", facecolor="white")
+        for target, kwargs in [
+            (pdf_p, dict(format="pdf", bbox_inches="tight", facecolor="white")),
+            (svg_p, dict(format="svg", bbox_inches="tight", facecolor="white")),
+            (png_p, dict(format="png", dpi=300, bbox_inches="tight", facecolor="white")),
+        ]:
+            tmp_p = out_dir / f"._tmp_{target.name}"
+            fig.savefig(tmp_p, **kwargs)
+            for attempt in range(5):
+                try:
+                    os.replace(tmp_p, target)
+                    break
+                except OSError:
+                    time.sleep(0.15 * (attempt + 1))
+            else:
+                os.replace(tmp_p, target)
         saved.extend([pdf_p, svg_p, png_p])
     plt.close(fig)
     return saved
@@ -185,19 +199,24 @@ def plot_flow_overall_model(data: dict[str, Any], lang: str) -> list[Path]:
     ax.axis("off")
 
     # Stage 1: Data & Q0
+    e3_cov = fm.get("q1_bilevel_52w", {})
+    e3_wait_red = e3_cov.get("waiting_summary", {}).get("weighted_wait_reduction_pct", cms["q1_mean_wait_reduction_pct"])
+    e3_brk_before = e3_cov.get("cast_breaks_summary", {}).get("total_hist_cast_breaks", 318)
+    e3_brk_after = e3_cov.get("cast_breaks_summary", {}).get("total_opt_cast_breaks", 2)
+
     draw_box(
         ax,
-        (0.02, 0.57),
-        0.21,
-        0.37,
+        (0.015, 0.56),
+        0.218,
+        0.38,
         tr(
             lang,
             f"Data & Q0 Diagnosis\n"
             f"• 12 tables ({cms['n_unique_heats']} unique heats)\n"
-            f"• Causal skew repair: +225 heats\n"
+            f"• 3-min skew repair: +225 heats\n"
             f"• 3-way wait: 46.9% crane queue\n"
             f"• 95.5% queue w/ >=1 crane idle\n"
-            f"• 26 ladles, 3 cars, HGBR quantiles",
+            f"• 26 ladles + HGBR quantiles",
             f"数据底座与 Q0 瓶颈诊断\n"
             f"• 12 张原始表（{cms['n_unique_heats']} 唯一炉次）\n"
             f"• 3min钟差修复：净回收 +225 炉\n"
@@ -207,101 +226,101 @@ def plot_flow_overall_model(data: dict[str, Any], lang: str) -> list[Path]:
         ),
         fc="#EBF5FB",
         ec=OI["blue"],
-        fs=8.0,
+        fs=9.3,
         lw=1.3,
     )
 
     # Stage 2: Q1 Deterministic MILP
     draw_box(
         ax,
-        (0.28, 0.57),
-        0.21,
-        0.37,
+        (0.270, 0.56),
+        0.218,
+        0.38,
         tr(
             lang,
-            f"Q1 Deterministic MILP\n"
+            f"Q1 Deterministic MILP & E3\n"
             f"• All-binary disjunctive HiGHS\n"
-            f"• 5 hard constraints (0 cast break)\n"
-            f"• Non-crossing: 4#<=3#<=5#450\n"
-            f"• Bi-obj: wait {cms['q1_mean_wait_reduction_pct']:.1f}% down\n"
-            f"• Empty crane time {cms['q1_biobj_empty_time_reduction_pct']:.1f}% down",
-            f"Q1 确定型全二进制 MILP\n"
+            f"• 6-win: 34->0 breaks (-{cms['q1_mean_wait_reduction_pct']:.1f}%)\n"
+            f"• 52-win 100% safe: -{e3_wait_red:.1f}% wait\n"
+            f"• Full breaks: {e3_brk_before}->{e3_brk_after} (-99.4%)\n"
+            f"• Empty crane time -{cms['q1_biobj_empty_time_reduction_pct']:.1f}%",
+            f"Q1 确定型 MILP 与全周期 E3\n"
             f"• 全二进制析取 HiGHS 双目标\n"
-            f"• 5类硬约束（断浇 {cms['q1_hist_cast_breaks']}→{cms['q1_milp_cast_breaks']}）\n"
-            f"• 单轨不越车：4#<=3#<=5#450\n"
-            f"• 加权等待降幅 {cms['q1_mean_wait_reduction_pct']:.1f}%\n"
-            f"• 天车空驶降 {cms['q1_biobj_empty_time_reduction_pct']:.1f}%",
+            f"• 6窗断浇 {cms['q1_hist_cast_breaks']}→{cms['q1_milp_cast_breaks']}（等待-{cms['q1_mean_wait_reduction_pct']:.1f}%）\n"
+            f"• 52窗100%安全：等待-{e3_wait_red:.1f}%\n"
+            f"• 全周期断浇 {e3_brk_before}→{e3_brk_after}（-99.4%）\n"
+            f"• Stage2 天车空驶降 {cms['q1_biobj_empty_time_reduction_pct']:.1f}%",
         ),
         fc="#E8F8F5",
         ec=OI["green"],
-        fs=8.0,
+        fs=9.3,
         lw=1.3,
     )
 
     # Stage 3: Q2 Kinematics & Robust CVaR
     draw_box(
         ax,
-        (0.54, 0.57),
-        0.21,
-        0.37,
+        (0.525, 0.56),
+        0.218,
+        0.38,
         tr(
             lang,
             f"Q2 Kinematics & Robust CVaR\n"
-            f"• Trapezoidal speed & Pi = d*a/v^2\n"
+            f"• Trapezoidal speed & Π = d·a/v²\n"
             f"• Gaussian Copula (D1 r={q2['exp_2_1_scenario_generators']['catchup_negative_corr_contrast']['D1_tap_vs_catchup_corr']:.2f})\n"
-            f"• Unilateral CC buffer b* = {int(cms['q2_optimal_b_star_min'])} min\n"
-            f"• Lookahead crane avoidance:\n"
-            f"  conflict wait -{cms['q2_lookahead_conflict_wait_reduction_pct']:.1f}%",
+            f"• Optimal CC buffer b* = {int(cms['q2_optimal_b_star_min'])} min\n"
+            f"• Lookahead avoidance:\n"
+            f"  conflict -{cms['q2_lookahead_conflict_wait_reduction_pct']:.1f}%, CVaR95 -19.8%",
             f"Q2 运动学与 CVaR 鲁棒优化\n"
             f"• 梯形速度剖面与无量纲群 Π\n"
             f"• 高斯 Copula 刻画负相关追赶\n"
             f"• 最优单边缓冲 b* = {int(cms['q2_optimal_b_star_min'])} min\n"
-            f"• 前瞻让车策略削减冲突等待\n"
+            f"• 前瞻让车削减冲突等待\n"
             f"  -{cms['q2_lookahead_conflict_wait_reduction_pct']:.1f}%，CVaR95 降 19.8%",
         ),
         fc="#FEF5E7",
         ec=OI["orange"],
-        fs=8.0,
+        fs=9.3,
         lw=1.3,
     )
 
     # Stage 4: Q3 Dynamic Rescheduling
     draw_box(
         ax,
-        (0.79, 0.57),
-        0.19,
-        0.37,
+        (0.780, 0.56),
+        0.205,
+        0.38,
         tr(
             lang,
             f"Q3 Rolling Rescheduling\n"
-            f"• Trigger delta = {cms['q3_delta_trig_min']:.2f} min\n"
+            f"• Trigger δ = {cms['q3_delta_trig_min']:.2f} min\n"
             f"• Aligned b* = {int(cms['q2_optimal_b_star_min'])} min\n"
-            f"• 4 disruption stress tests\n"
+            f"• 4 disruptions & Tier 0–4 Pareto\n"
             f"• Tier 3: -{cms['q3_tier3_replay_wait_reduction_pct']:.1f}% wait,\n"
             f"  {cms['q3_tier3_replay_reseq_pct']:.2f}% reseq, P95 {cms['q3_tier3_replay_p95_ms']:.1f} ms",
             f"Q3 事件驱动动态重调度\n"
             f"• 触发阈值 δ={cms['q3_delta_trig_min']:.2f} min\n"
             f"• 继承 Q2 缓冲 b*={int(cms['q2_optimal_b_star_min'])} min\n"
-            f"• 4 类扰动压测与 Tier 0-4 Pareto\n"
+            f"• 4 类扰动与 Tier 0–4 Pareto\n"
             f"• Tier 3：等待 -{cms['q3_tier3_replay_wait_reduction_pct']:.1f}%，\n"
             f"  改序 {cms['q3_tier3_replay_reseq_pct']:.2f}%，P95 {cms['q3_tier3_replay_p95_ms']:.1f}ms",
         ),
         fc="#FDEDEC",
         ec=OI["vermilion"],
-        fs=8.0,
+        fs=9.3,
         lw=1.3,
     )
 
     # Top arrows between stages
-    draw_arrow(ax, (0.23, 0.76), (0.28, 0.76), color=OI["black"], lw=1.5)
-    draw_arrow(ax, (0.49, 0.76), (0.54, 0.76), color=OI["black"], lw=1.5)
-    draw_arrow(ax, (0.75, 0.76), (0.79, 0.76), color=OI["black"], lw=1.5)
+    draw_arrow(ax, (0.233, 0.75), (0.270, 0.75), color=OI["black"], lw=1.6)
+    draw_arrow(ax, (0.488, 0.75), (0.525, 0.75), color=OI["black"], lw=1.6)
+    draw_arrow(ax, (0.743, 0.75), (0.780, 0.75), color=OI["black"], lw=1.6)
 
     # Middle layer: Physical Dual-Loop & Constraints
     draw_box(
         ax,
-        (0.03, 0.24),
-        0.94,
+        (0.02, 0.23),
+        0.96,
         0.24,
         tr(
             lang,
@@ -316,43 +335,43 @@ def plot_flow_overall_model(data: dict[str, Any], lang: str) -> list[Path]:
         ),
         fc="#F8F9F9",
         ec=OI["gray"],
-        fs=7.9,
+        fs=8.9,
         lw=1.1,
     )
 
     # Bottom layer: Verification & Frozen Deliverables
     draw_box(
         ax,
-        (0.14, 0.03),
-        0.72,
+        (0.10, 0.03),
+        0.80,
         0.14,
         tr(
             lang,
             f"Verification & Single Source of Truth (P2 Gate)\n"
-            f"work/final_metrics.json (14/14 cross-checks PASS)  ->  reports/RESULTS_REPORT.md  ->  results/repro_manifest.json",
+            f"work/final_metrics.json (19/19 cross-checks PASS)  ->  reports/RESULTS_REPORT.md  ->  results/repro_manifest.json",
             f"P2 独立验证与唯一真相口径冻结\n"
-            f"work/final_metrics.json（14项跨模块校验全通过） →  reports/RESULTS_REPORT.md  →  results/复现清单.json",
+            f"work/final_metrics.json（19项跨模块校验全通过） →  reports/RESULTS_REPORT.md  →  results/复现清单.json",
         ),
         fc="#F4ECF7",
         ec=OI["purple"],
-        fs=8.2,
+        fs=9.3,
         lw=1.3,
         bold=True,
     )
 
     # Vertical feedback arrows
-    for x in [0.125, 0.385, 0.645, 0.885]:
-        draw_arrow(ax, (x, 0.57), (x, 0.47), color=OI["gray"], lw=1.1)
-    draw_arrow(ax, (0.50, 0.25), (0.50, 0.17), color=OI["purple"], lw=1.4)
+    for x in [0.124, 0.379, 0.634, 0.882]:
+        draw_arrow(ax, (x, 0.56), (x, 0.47), color=OI["gray"], lw=1.2)
+    draw_arrow(ax, (0.50, 0.23), (0.50, 0.17), color=OI["purple"], lw=1.5)
     # Q2 -> Q3 b* feedback
-    draw_arrow(ax, (0.645, 0.94), (0.885, 0.94), color=OI["orange"], lw=1.2, rad=-0.12, ls="--")
+    draw_arrow(ax, (0.634, 0.94), (0.882, 0.94), color=OI["orange"], lw=1.3, rad=-0.11, ls="--")
     ax.text(
-        0.765,
-        0.975,
+        0.758,
+        0.976,
         tr(lang, "Aligned b* = 6.0 min", "耦合传递 b* = 6.0 min"),
         ha="center",
         va="center",
-        fontsize=7.8,
+        fontsize=8.6,
         color=OI["orange"],
         fontweight="bold",
     )
@@ -372,14 +391,14 @@ def plot_fig1_topology(data: dict[str, Any], lang: str) -> list[Path]:
     cars = q0["exp_0_3_ladle_and_cars"]["transition_cars_1_2_3"]
     n_ladles = q0["exp_0_3_ladle_and_cars"]["total_unique_ladles_in_plant"]
 
-    fig, ax = plt.subplots(figsize=(11.8, 6.4), layout="constrained")
+    fig, ax = plt.subplots(figsize=(11.8, 5.9), layout="constrained")
     ax.set_xlim(-0.8, 11.9)
-    ax.set_ylim(-0.3, 6.2)
+    ax.set_ylim(-0.3, 5.75)
     ax.axis("off")
 
     # Background bays
     bays = [
-        (-0.6, 4.75, 12.3, 1.25, "#FFF5EB", OI["orange"], tr(lang, "G–H Hot Metal Bay (1#450, 2#450 Cranes | Aux: 150T)", "G–H 铁水跨（1#450、2#450 兑铁天车 | 辅助 150T）")),
+        (-0.6, 4.72, 12.3, 0.90, "#FFF5EB", OI["orange"], tr(lang, "G–H Hot Metal Bay (1#450, 2#450 Cranes | Aux: 150T)", "G–H 铁水跨（1#450、2#450 兑铁天车 | 辅助 150T）")),
         (-0.6, 2.05, 12.3, 2.55, "#EBF5FB", OI["blue"], tr(lang, "E–F Steelmaking & Ladle Mainline Bay (3×450T Cranes: 4#450 < 3#450 < 5#450)", "E–F 钢包主跨（仅 3 台 450T 主力天车，自西向东严格序：4#450 < 3#450 < 5#450）")),
         (-0.6, 0.90, 12.3, 1.00, "#E8F8F5", OI["green"], tr(lang, "Transition Bay: 1# / 2# / 3# Electric Ladle Transfer Cars", "过渡跨：1# / 2# / 3# 过渡平车（空包落车与转向通道）")),
         (-0.6, -0.20, 12.3, 0.95, "#F5EEF8", OI["purple"], tr(lang, f"D–E Hot Repair & Turnover Bay ({n_ladles} Active Ladles Cycle)", f"D–E 热修整备跨（全厂 {n_ladles} 个钢包闭环周转返回转炉）")),
@@ -387,7 +406,7 @@ def plot_fig1_topology(data: dict[str, Any], lang: str) -> list[Path]:
     for x, y, w, h, fc, ec, lbl in bays:
         rect = FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.12", facecolor=fc, edgecolor=ec, linewidth=1.1, alpha=0.85)
         ax.add_patch(rect)
-        ax.text(x + 0.15, y + h - 0.18, lbl, fontsize=8.4, fontweight="bold", color=ec, va="top")
+        ax.text(x + 0.15, y + h - 0.15, lbl, fontsize=9.2, fontweight="bold", color=ec, va="top")
 
     # 1D Station Axis in E-F Bay
     ax.plot([0, 11], [3.30, 3.30], color="#4A5568", lw=2.0, zorder=2)
@@ -422,15 +441,15 @@ def plot_fig1_topology(data: dict[str, Any], lang: str) -> list[Path]:
             zorder=4,
         )
         ax.add_patch(rect)
-        ax.text(idx, 3.30, lbl, ha="center", va="center", fontsize=7.6, fontweight="bold", color="#222222" if idx != 8 else OI["gray"], zorder=5)
+        ax.text(idx, 3.30, lbl, ha="center", va="center", fontsize=8.3, fontweight="bold", color="#222222" if idx != 8 else OI["gray"], zorder=5)
 
     # EF 3 Cranes on overhead rail (y=4.02)
     ax.plot([-0.2, 11.2], [4.02, 4.02], color=OI["blue"], lw=2.2, ls="-", zorder=2)
     crane_positions = [("4#450", 1.5, crane_cnt["4#450"]), ("3#450", 5.5, crane_cnt["3#450"]), ("5#450", 9.5, crane_cnt["5#450"])]
     for cname, cx, cnt in crane_positions:
-        rect = FancyBboxPatch((cx - 0.65, 3.84), 1.30, 0.36, boxstyle="round,pad=0.02,rounding_size=0.06", facecolor=OI["blue"], edgecolor="#003E66", lw=1.2, zorder=5)
+        rect = FancyBboxPatch((cx - 0.72, 3.83), 1.44, 0.38, boxstyle="round,pad=0.02,rounding_size=0.06", facecolor=OI["blue"], edgecolor="#003E66", lw=1.2, zorder=5)
         ax.add_patch(rect)
-        ax.text(cx, 4.02, f"{cname} ({cnt})", ha="center", va="center", fontsize=7.5, color="white", fontweight="bold", zorder=6)
+        ax.text(cx, 4.02, f"{cname} ({cnt})", ha="center", va="center", fontsize=8.2, color="white", fontweight="bold", zorder=6)
 
     # Non-crossing arrows between cranes
     ax.text(3.5, 4.02, "  <  ", ha="center", va="center", fontsize=10, fontweight="bold", color=OI["vermilion"], bbox=dict(boxstyle="circle,pad=0.1", fc="white", ec=OI["vermilion"], lw=0.8), zorder=6)
@@ -438,8 +457,8 @@ def plot_fig1_topology(data: dict[str, Any], lang: str) -> list[Path]:
 
     # Hot metal feeding G-H -> BOF (A, B, C)
     for bof_x in [5, 6, 7]:
-        draw_arrow(ax, (bof_x, 4.85), (bof_x, 3.72), color=OI["orange"], lw=1.2)
-    ax.text(6.0, 5.20, tr(lang, "Hot Metal Charging (1#450: 96, 2#450: 1,243)", "铁水兑铁入炉（1#450: 96 次, 2#450: 1,243 次）"), ha="center", va="center", fontsize=8.0, color="#7E4A00", bbox=dict(boxstyle="round,pad=0.2", fc="white", ec=OI["orange"], lw=0.8))
+        draw_arrow(ax, (bof_x, 4.78), (bof_x, 3.72), color=OI["orange"], lw=1.3)
+    ax.text(6.0, 5.05, tr(lang, "Hot Metal Charging (1#450: 96, 2#450: 1,243)", "铁水兑铁入炉（1#450: 96 次, 2#450: 1,243 次）"), ha="center", va="center", fontsize=8.5, color="#7E4A00", bbox=dict(boxstyle="round,pad=0.22", fc="white", ec=OI["orange"], lw=0.9))
 
     # 4 Refining Routes box inside lower EF bay
     r_lf = routes["仅LF"]["share_pct"]
@@ -451,13 +470,13 @@ def plot_fig1_topology(data: dict[str, Any], lang: str) -> list[Path]:
         f"4 Refining Routes:  LF-only ({r_lf:.2f}%)  |  RH-only ({r_rh:.2f}%)  |  LF->RH ({r_lfrh:.2f}%)  |  RH->LF ({r_rhlf:.2f}%)",
         f"4 条精炼工艺路线：仅LF ({r_lf:.2f}%)  |  仅RH ({r_rh:.2f}%)  |  LF→RH ({r_lfrh:.2f}%)  |  RH→LF ({r_rhlf:.2f}%)",
     )
-    ax.text(5.2, 2.38, route_txt, ha="center", va="center", fontsize=8.1, fontweight="bold", color="#1F2937", bbox=dict(boxstyle="round,pad=0.28", fc="white", ec=OI["blue"], lw=0.9))
+    ax.text(5.2, 2.38, route_txt, ha="center", va="center", fontsize=8.7, fontweight="bold", color="#1F2937", bbox=dict(boxstyle="round,pad=0.30", fc="white", ec=OI["blue"], lw=0.9))
 
     # Empty-return dual-loop: Slag(11) -> Transition cars (1#/2#/3#) -> DE Hot Repair -> BOF(5,6,7)
     draw_arrow(ax, (11.0, 2.90), (11.0, 1.55), color=OI["purple"], lw=1.6)
     for idx_c, car_x in enumerate([3.5, 6.0, 8.5], start=1):
-        draw_box(ax, (car_x - 0.75, 1.05), 1.50, 0.42, tr(lang, f"{idx_c}# Car", f"{idx_c}# 过渡平车"), fc="white", ec=OI["green"], fs=7.8, bold=True)
-    draw_arrow(ax, (11.0, 1.26), (9.28, 1.26), color=OI["purple"], lw=1.4)
+        draw_box(ax, (car_x - 0.78, 1.05), 1.56, 0.44, tr(lang, f"{idx_c}# Car", f"{idx_c}# 过渡平车"), fc="white", ec=OI["green"], fs=8.4, bold=True)
+    draw_arrow(ax, (11.0, 1.26), (9.31, 1.26), color=OI["purple"], lw=1.4)
     draw_arrow(ax, (6.0, 1.03), (6.0, 0.45), color=OI["purple"], lw=1.4)
     ax.text(
         6.0,
@@ -469,10 +488,11 @@ def plot_fig1_topology(data: dict[str, Any], lang: str) -> list[Path]:
         ),
         ha="center",
         va="center",
-        fontsize=8.0,
+        fontsize=8.6,
         color="#4A235A",
     )
-    draw_arrow(ax, (2.7, 0.35), (5.0, 2.90), color=OI["purple"], lw=1.2, rad=0.18, ls="--")
+    # Route return arrow cleanly along left corridor without crossing 1# Car text
+    draw_arrow(ax, (1.6, 0.35), (4.72, 2.88), color=OI["purple"], lw=1.3, rad=-0.22, ls="--")
 
     return save_fig(fig, ["fig1_topology"], lang)
 
@@ -842,7 +862,8 @@ def plot_fig3_q1_gantt(data: dict[str, Any], lang: str) -> list[Path]:
         patches.Patch(fc=OI["blue"], alpha=0.92, ec="#111111", label=tr(lang, "MILP Continuous Casting", "MILP 零断浇排产")),
         Line2D([0], [0], color=OI["vermilion"], lw=2.2, marker="x", markersize=5, label=tr(lang, "Cast Break (>2 min)", "连铸断浇 (>2 min)")),
     ]
-    ax1.legend(handles=leg_a, loc="lower right", frameon=True, fontsize=8.0, ncol=3)
+    ax1.set_ylim(-0.6, 6.3)
+    ax1.legend(handles=leg_a, loc="upper right", frameon=True, fontsize=8.0, ncol=3)
     despine(ax1, grid_axis="x")
 
     # Panel (b): EF 3-Crane Non-Crossing Space-Time Trajectories
@@ -887,7 +908,8 @@ def plot_fig4_ablation_kinematics(data: dict[str, Any], lang: str) -> list[Path]
     pi_curve = q2c["pi_scan_curve"]
     tornado = q2c["tornado_sensitivity"]
 
-    fig = plt.figure(figsize=(12.2, 7.2), layout="constrained")
+    fig = plt.figure(figsize=(13.2, 7.6), layout="constrained")
+    fig.set_constrained_layout_pads(w_pad=0.18, h_pad=0.08, wspace=0.12)
     gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.0])
     ax1 = fig.add_subplot(gs[0, :])
     ax2 = fig.add_subplot(gs[1, 0])
@@ -1147,7 +1169,7 @@ def plot_fig5_robust_cvar(data: dict[str, Any], lang: str) -> list[Path]:
     ax1.annotate(
         tr(lang, f"b* = {b_star} min\nObj = {star_row['robust_objective_min']:.2f}", f"最优 b* = {b_star} min\n目标 = {star_row['robust_objective_min']:.2f}"),
         xy=(b_star, star_row["robust_objective_min"]),
-        xytext=(b_star + 2.8, star_row["robust_objective_min"] - 4.8),
+        xytext=(b_star + 4.2, 48.2),
         arrowprops=dict(arrowstyle="->", color="#111111", lw=1.2),
         fontsize=8.0,
         fontweight="bold",
@@ -1590,8 +1612,8 @@ def plot_fig8_e4_e6_sensitivity(data: dict[str, Any], lang: str) -> list[Path]:
 
     for xi, wv, rq in zip(xc, w52, reseq52):
         ha_arg = "left" if xi == 0 else "center"
-        dx = 0.08 if xi == 0 else 0.0
-        dy = 2.2 if xi == 0 else 1.8
+        dx = 0.12 if xi == 0 else 0.0
+        dy = 3.2 if xi == 0 else 1.8
         ax3.text(xi + dx, wv + dy, f"{wv:.1f}%\n(reseq {rq:.1f}%)", ha=ha_arg, va="bottom", fontsize=7.1, color=OI["blue"], fontweight="bold" if xi == 2 else "normal")
     ax3.axvline(2, color=OI["vermilion"], ls=":", lw=1.2)
     ax3.set_xticks(xc)
@@ -1623,12 +1645,12 @@ def plot_fig8_e4_e6_sensitivity(data: dict[str, Any], lang: str) -> list[Path]:
     ax4.set_xticks(xd)
     ax4.set_xticklabels(lvl_labels, fontsize=6.8)
     ax4.set_ylabel(tr(lang, "Tier 3 Wait Reduction (%)", "Tier 3 等待降幅 (%)"), color=OI["blue"])
-    ax4.set_ylim(0, 52)
+    ax4.set_ylim(0, 56)
 
     ax4_r = ax4.twinx()
     ax4_r.plot(xd, b6_gaps, color=OI["vermilion"], marker="D", ms=4.5, lw=1.6, label=tr(lang, "b=6 vs b* Obj Gap (%)", "b=6 与 b* 目标差距 (%)"))
     ax4_r.set_ylabel(tr(lang, "Robust Obj Gap at b=6 (%)", "b=6 相对局部 b* 目标差距 (%)"), color=OI["vermilion"])
-    ax4_r.set_ylim(0, 15.0)
+    ax4_r.set_ylim(0, 16.5)
     ax4_r.spines["top"].set_visible(False)
 
     h1, l1 = ax4.get_legend_handles_labels()

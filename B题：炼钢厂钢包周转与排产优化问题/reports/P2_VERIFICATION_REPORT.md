@@ -9,7 +9,7 @@
 
 | 门禁检查项 | 验收状态 | 核心核验指标与证据 |
 | :--- | :---: | :--- |
-| **1. 唯一真相口径核对** | **PASS** | `work/final_metrics.json`（241,137 bytes）与 `q0/q1/q2/q3_metrics.json` 及新增 `q0_stats`（E1）、`q1_bilevel_52w`（E3）、`q2_xgb_loop`（E4）、`q3_pareto_extended`（E5）、`verify_sensitivity`（E6）100% 一致，0 NaN/Inf；`reports/RESULTS_REPORT.md` 9 大标准章节及全量 E1–E6 数值与唯一真相文件零冲突 |
+| **1. 唯一真相口径核对** | **PASS** | `work/final_metrics.json`（241,226 bytes）与 `q0/q1/q2/q3_metrics.json` 及新增 `q0_stats`（E1）、`q1_bilevel_52w`（E3 升级版：33/52 HiGHS 直解、51/52 零断浇）、`q2_xgb_loop`（E4）、`q3_pareto_extended`（E5）、`verify_sensitivity`（E6）100% 一致，0 NaN/Inf；`reports/RESULTS_REPORT.md` 9 大标准章节及全量 E1–E6 数值与唯一真相文件零冲突 |
 | **2. 物理与可行性硬约束核验** | **PASS** | 独立校验 `W43`（`q1_schedule_cache.json`，19 炉 / 61 任务 / 1,235 轨迹点）与 `W18`（`gantt_W18.json`，22 炉 / 67 任务 / 1,111 轨迹点）：0 工艺逆序、0 温降超限（≤190 min）、0 机台重叠、0 同天车重叠、0 越车（`4#450 <= 3#450 <= 5#450`）；E3 全周期 52 窗 100% 安全可行（0 越车/0 重叠/0 逆序，注：`W18` 中 `6C0742` 因上游清洗缺失中间炉 `26AD6654` 致 `26AD6653` 与 `26AD6655` 非相邻，其真实连续衔接段 `feasibility_report.cast_breaks=0`） |
 | **3. 三格式图表配额与视觉规范** | **PASS** | `figures/en/` 与 `figures/zh/` 共 **126 个非空图件**（各 21 PDF + 21 SVG + 21 ≥300 dpi PNG，含 `fig7_q1_52w_e1_dist` 与 `fig8_e4_e6_sensitivity`）；`code/plot_all.py` AST 扫描 0 处 `suptitle`/`set_title`；XiaoMa 配额满足（`raw/process/result` 每子问题均 ≥1，去重逻辑图 16 ≥ 10，含 `flow_overall_model`） |
 | **4. 独立复现命令与清单生成** | **PASS** | 独立运行 `D:\anaconda3\python.exe code/merge_metrics.py`、`code/plot_all.py` 与 `code/verify_p2.py` 均退出码 `0`；刷新 `results/复现清单.json`（含随机种子 `42`、全部输入/代码/输出/报告 SHA256、Python 3.13.9 与库版本、完整 11 步复现命令） |
@@ -28,7 +28,7 @@
 ## 独立复现与产出清单核验
 
 - 独立执行命令及结果：
-  - `D:\anaconda3\python.exe code/merge_metrics.py` → Exit Code `0`（19/19 校验通过，写入 `work/final_metrics.json` 241,137 bytes）
+  - `D:\anaconda3\python.exe code/merge_metrics.py` → Exit Code `0`（19/19 校验通过，写入 `work/final_metrics.json` 241,226 bytes）
   - `D:\anaconda3\python.exe code/plot_all.py` → Exit Code `0`（生成 `figures/en` 与 `figures/zh` 共 126 个 `.pdf`/`.svg`/`.png` 图件）
   - `D:\anaconda3\python.exe code/verify_p2.py` → Exit Code `0`（`overall_p2_pass: true`）
 - 视觉人工读图核验：已直接检查 `zh/flow_overall_model.png`、`zh/fig1_topology.png`、`zh/fig2_bottleneck.png`、`zh/fig3_q1_gantt.png`、`en/fig3_q1_gantt.png`、`en/fig4_ablation_kinematics.png`、`zh/fig5_robust_cvar.png`、`zh/fig6_q3_pareto.png`、`zh/fig7_q1_52w_e1_dist.png`、`zh/fig8_e4_e6_sensitivity.png`，确认 Okabe-Ito 色板一致、无大标题、中英文无缺字遮挡。

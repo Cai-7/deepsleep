@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-26 20:31:09",
+  "generated_at": "2026-11-26 22:27:38",
   "project": "2027 UESTC MCM Practice Problem B - Steelmaking Ladle Turnover & Scheduling Optimization",
   "work_dir": "D:\\大学\\美赛\\2027年电子科大美赛模拟赛竞赛题目\\竞赛题目\\B题：炼钢厂钢包周转与排产优化问题",
   "python_executable": "D:\\anaconda3\\python.exe",
@@ -41,7 +41,7 @@
       "command": "D:\\anaconda3\\python.exe D:\\大学\\美赛\\2027年电子科大美赛模拟赛竞赛题目\\竞赛题目\\B题：炼钢厂钢包周转与排产优化问题\\code\\merge_metrics.py",
       "returncode": 0,
       "stdout_tail": [
-        "[OK] Wrote D:\\大学\\美赛\\2027年电子科大美赛模拟赛竞赛题目\\竞赛题目\\B题：炼钢厂钢包周转与排产优化问题\\work\\final_metrics.json (241137 bytes)",
+        "[OK] Wrote D:\\大学\\美赛\\2027年电子科大美赛模拟赛竞赛题目\\竞赛题目\\B题：炼钢厂钢包周转与排产优化问题\\work\\final_metrics.json (241226 bytes)",
         "[OK] All 19 cross-module checks passed: {\"q0_unique_heats_1278\": true, \"q0_ef_crane_order\": true, \"q0_three_way_hours_consistent\": true, \"q0_three_way_pct_consistent\": true, \"q0_ladles_26\": true, \"q1_all_windows_feasible\": true, \"q1_zero_cast_breaks\": true, \"q1_zero_crane_crossings\": true, \"q1_zero_machine_overlaps\": true, \"q1_cache_traj_non_crossing\": true, \"q1_cache_feasible\": true, \"q2_time_unit_minute\": true, \"q2_q3_b_star_aligned\": true, \"q3_52_windows_1137_heats\": true, \"e1_funnel_6_steps_and_26BD6651\": true, \"e3_52_windows_1137_heats_all_safe\": true, \"e3_gantt_W18_feasible_non_crossing\": true, \"e4_oof_1254_hgbr_beats_baselines\": true, \"e5_5_caps_and_e6_ranking_preserved\": true}"
       ],
       "stderr_tail": []
@@ -79,22 +79,22 @@
     "cleaned_data/clean_计划实际偏差.csv": "9be73dcfb8cbac3d1b3882890c91b33645dca908f596d63f4a3dcbcc8cb7dd91",
     "cleaned_data/填充方法对比结果.csv": "3315dae51f394bb468fafe67da0f31f552b92fcf5d367d7cc1489e37506c7e81",
     "code/exp_e1_dist_funnel.py": "301ddda617934cc6dbd259fb84bec77c24877c1cfe52f9ab86d5dd02bb47531e",
-    "code/exp_e3_all52.py": "9f10d95a910e2ba2c2f28eb4e820aaa4b5e19b48fd0ed47313e159bacf27e899",
+    "code/exp_e3_all52.py": "c3a90edfd992d439ffd792f5f7a44d71703d2d16a8dcbdd944b914797859af2a",
     "code/exp_e4_ml_loop.py": "d8ac9431860efea8fa8c8d2dec35a03b741d5cfc99b12555d4ed9271e789fe0c",
     "code/exp_e5_e6_robustness.py": "d6012ea73cf93988fb5fe2d872264895499e7388c1feaf9944daea26faaf3411",
     "code/exp_q0_clean.py": "400c37ae7660dfda5a3f964360674412193b519da3799b32715cf9f51f8e4769",
-    "code/exp_q1_milp.py": "465405106c03817465e5ee26de607b92ca63c5cf43902496b636f4023ae148a2",
+    "code/exp_q1_milp.py": "57585bc36a1627e722f7aabff4ba9f96c60f8680f58d1d5e7116656a5c301701",
     "code/exp_q2_robust.py": "6c41f50eaff317aba60cbd206c0d3ba870f206863037ebb3997ec6e9c4976ebe",
     "code/exp_q3_reschedule.py": "ad281c70828a71956b8b11c8558b8c363cee5d64a69d7308138747b1ca157d44",
     "code/merge_metrics.py": "efbc5e0d610328e3fc14c3e2cef0b016dcaab365f6d39050569d4d006ff90d31",
-    "code/plot_all.py": "92c1a11ae481fc5c6d18ba95f3306f0bf6c9167be542da0c59af183932243220",
+    "code/plot_all.py": "0afff20bbe959b95fc4457fd1f743672cd4b96b76feadae3e6ded7f504f01808",
     "code/verify_p2.py": "8271a80b7095446f209551ed29ed3d9f466baf21511e5fafcf84d6e094da1baf",
     "work/e1_metrics.json": "c49b4a52c518672e4ec91955e8b86f599d11cfe659ecc5a4723fac2cd2b62dba",
-    "work/e3_metrics.json": "81664588e9f90fb59c55564337ded9689baad948e10ec980a704592e07e7003c",
+    "work/e3_metrics.json": "727c14942f2a537c8bb318dc33be52b5427a3b8ea1cf6ef3f91541bc2be0d184",
     "work/e4_metrics.json": "cefe6f0583ea048090aec01dc0f45cf999020d04214c3a5ef73638c32d2b2922",
     "work/e5_e6_metrics.json": "9f1c69cec7e04fb2964d5fba80f33fc7bf5e7adc59e16641454af791b092193a",
-    "work/final_metrics.json": "85c6a4bec1a22528d6337d0b82b874443d3cec246d781f427b084487ae4999cb",
-    "work/gantt_W18.json": "6bc6a6b7454bb9b6a27932ff57d1919cd2c1f37bbc6ab1a142ecafb36bc12f5d",
+    "work/final_metrics.json": "c7926c408480de3d7efa67a7e2dc3d3eecb386b3f3b70656417059a1341898ff",
+    "work/gantt_W18.json": "6b5eb173e48967a71c1a87561a1ed4670fdc1aed69a2e3dd8980f75c3647abcc",
     "work/q0_cache.json": "30e4f4ec31f6c17a87c829feed34862f3327566701f750feb2e81492a5c8dc62",
     "work/q0_metrics.json": "2f5fab38e13e7ffacf258c0126e8a6e0361bd07a2c4d397b5d766011218f8699",
     "work/q1_metrics.json": "6557e11923b2c0181eb5a208aa84ae28a83ac63c1aa78b5ebdcec54621fde210",
@@ -104,7 +104,9 @@
     "work/q3_cache.json": "b295f15d13d2012f8fdc93b73a424a48ad9b6b683477f1b582a96ed219695107",
     "work/q3_metrics.json": "01c2ecbae2349c5f04f139d88bbcab44307780705af37ba0779967389063f4a0",
     "work/clean_heats.parquet": "3b0934cf63d3fffcaae3491d72fa3137fc9c0dd137ca60737053ffebe116a2e4",
-    "reports/RESULTS_REPORT.md": "5b84f31e171cb36dece914f6bb966c2f9ce6871caafd5969be76213a9897dfae"
+    "reports/RESULTS_REPORT.md": "eba890d793d5bd5a6d1ecb291fed291e15fcf23bdfada9a647fd41a2056bd5d4",
+    "reports/建模手交接文档.md": "50269c0909a056bd1fda02195e45b6d35dae12e4151bff91d4b6f003601cc88b",
+    "reports/论文初稿1.0_逐页审查与修订稿.md": "33483fed15cbc00a464434a2c829766950ef50d939a3d741bf2ba8d86ae3a4db"
   },
   "figure_counts": {
     "en_pdf": 21,

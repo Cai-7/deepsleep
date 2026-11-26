@@ -1840,10 +1840,10 @@
       "crane_same_overlaps": 0,
       "crane_crossings": 0
     },
-    "solve_time_s": 8.153,
-    "stage1_time_s": 6.069,
-    "stage2_time_s": 2.083,
-    "mip_gap": 0.89792,
+    "solve_time_s": 25.213,
+    "stage1_time_s": 20.106,
+    "stage2_time_s": 5.106,
+    "mip_gap": 0.8949,
     "solver_status": 1,
     "stage1_snapshot": {
       "weighted_wait_total": 185.147,

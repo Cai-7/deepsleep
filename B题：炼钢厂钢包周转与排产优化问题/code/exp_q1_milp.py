@@ -1565,7 +1565,13 @@ def _simulate_dispatch_heuristic(
     return sched
 
 
-def solve_large_scale_jit_ga(heats: List[HeatItem], pop_size: int = 20, n_gen: int = 20) -> Dict:
+def solve_large_scale_jit_ga(
+    heats: List[HeatItem],
+    pop_size: int = 20,
+    n_gen: int = 20,
+    step_candidates: Tuple[float, ...] = (-3.0, -1.5, 1.5, 3.0),
+    repair_iters: int = 10,
+) -> Dict:
     """
     JIT Backward + Cast-Break Repair + Genetic Algorithm + Local Search for large-scale (>=30 heats)
     or time-capped MILP fallback.
@@ -1576,7 +1582,7 @@ def solve_large_scale_jit_ga(heats: List[HeatItem], pop_size: int = 20, n_gen: i
 
     def repair_cast_breaks(shift_vec: np.ndarray, u_lf: np.ndarray, u_rh: np.ndarray) -> np.ndarray:
         sv = shift_vec.copy()
-        for _ in range(10):
+        for it in range(repair_iters):
             res = _simulate_dispatch_heuristic(
                 heats, heavy_priority=True, dynamic_balance=False, jit_backward=True,
                 defer_empty_for_heavy=True, dynamic_car_alloc=True,
@@ -1590,9 +1596,9 @@ def solve_large_scale_jit_ga(heats: List[HeatItem], pop_size: int = 20, n_gen: i
                     p = heats[h.same_cast_prev]
                     gap = hrs[h.idx]["cc_s"] - hrs[p.idx]["cc_e"]
                     if gap > CAST_BREAK_MAX_MIN:
-                        # Pull successor BOF gently earlier or nudge predecessor slightly later to bridge cast gap
-                        sv[h.idx] = float(np.clip(sv[h.idx] - 0.4 * (gap - 1.5), -25.0, 25.0))
-                        sv[p.idx] = float(np.clip(sv[p.idx] + 0.3 * (gap - 1.5), -25.0, 25.0))
+                        # Pull successor BOF earlier or nudge predecessor slightly later to bridge cast gap
+                        sv[h.idx] = float(np.clip(sv[h.idx] - 0.55 * (gap - 1.5), -35.0, 35.0))
+                        sv[p.idx] = float(np.clip(sv[p.idx] + 0.35 * (gap - 1.5), -35.0, 35.0))
         return sv
 
     def eval_ind(shift_vec, u_lf, u_rh):
@@ -1607,7 +1613,12 @@ def solve_large_scale_jit_ga(heats: List[HeatItem], pop_size: int = 20, n_gen: i
             lf_choice=u_lf,
             rh_choice=u_rh,
         )
-        fit = res["weighted_wait_total"] + 500.0 * res["cast_breaks"] + 0.05 * res["crane_empty_time"]
+        hrs = res["heats"]
+        temp_viol = sum(
+            1 for idx, r in enumerate(hrs)
+            if (r["cc_s"] - r["bof_e"]) > max(TEMP_DROP_MAX_MIN, heats[idx].p_lf + heats[idx].p_rh + 60.0) + 0.05
+        )
+        fit = res["weighted_wait_total"] + 500.0 * res["cast_breaks"] + 1000.0 * temp_viol + 0.05 * res["crane_empty_time"]
         return fit, res
 
     # Initial population seeded around JIT + dynamic balance + cast-break repair
@@ -1665,14 +1676,33 @@ def solve_large_scale_jit_ga(heats: List[HeatItem], pop_size: int = 20, n_gen: i
     best_sv = repair_cast_breaks(best_sv, best_lf, best_rh)
     best_fit, best_res = eval_ind(best_sv, best_lf, best_rh)
 
-    # Coordinate local search on BOF shifts
+    # Coordinate local search on BOF shifts (+ machine flip if breaks persist)
     for idx in range(H):
-        for delta in (-3.0, -1.5, 1.5, 3.0):
+        for delta in step_candidates:
             cand_sv = best_sv.copy()
             cand_sv[idx] = float(np.clip(cand_sv[idx] + delta, -40.0, 40.0))
             fit, res = eval_ind(cand_sv, best_lf, best_rh)
             if fit < best_fit:
                 best_fit, best_sv, best_res = fit, cand_sv, res
+
+    if best_res["cast_breaks"] > 0:
+        for h in heats:
+            if h.same_cast_prev >= 0:
+                for target_idx in (h.idx, h.same_cast_prev):
+                    if "LF" in heats[target_idx].route:
+                        cand_lf = best_lf.copy()
+                        cand_lf[target_idx] = 1 - cand_lf[target_idx]
+                        cand_sv = repair_cast_breaks(best_sv, cand_lf, best_rh)
+                        fit, res = eval_ind(cand_sv, cand_lf, best_rh)
+                        if fit < best_fit:
+                            best_fit, best_sv, best_lf, best_res = fit, cand_sv, cand_lf, res
+                    if "RH" in heats[target_idx].route:
+                        cand_rh = best_rh.copy()
+                        cand_rh[target_idx] = 1 - cand_rh[target_idx]
+                        cand_sv = repair_cast_breaks(best_sv, best_lf, cand_rh)
+                        fit, res = eval_ind(cand_sv, best_lf, cand_rh)
+                        if fit < best_fit:
+                            best_fit, best_sv, best_rh, best_res = fit, cand_sv, cand_rh, res
 
     best_res["solve_time_s"] = round(float(time.perf_counter() - t0), 3)
     best_res["feasibility_report"] = verify_schedule_feasibility(heats, best_res)
