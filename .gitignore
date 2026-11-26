@@ -1,0 +1,13 @@
+# 忽略大体积原始数据与临时产物
+A 题：单发多收下的雷达信号处理及成像问题/附件/
+*.dat
+*.pdf
+*.docx
+B题：炼钢厂钢包周转与排产优化问题/附数据文件/
+B题：炼钢厂钢包周转与排产优化问题/cleaned_data/clean_工序主表_全量.csv
+
+# Python / 系统临时文件
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
