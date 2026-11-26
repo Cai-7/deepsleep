@@ -1,0 +1,1435 @@
+{
+  "meta": {
+    "data_source": "D:\\大学\\美赛\\2027年电子科大美赛模拟赛竞赛题目\\竞赛题目\\B题：炼钢厂钢包周转与排产优化问题\\work\\clean_heats.parquet",
+    "n_heats": 1137,
+    "n_windows": 52,
+    "b_star_reference_min": 6.0,
+    "seed": 20270506,
+    "elapsed_sec": 80.78
+  },
+  "E5_reseq_cap_pareto_extension": {
+    "caps_tested_pct": [
+      0,
+      5,
+      10,
+      20,
+      100
+    ],
+    "discrete_swap_note": "In an 8h window (~22 heats), 1 pair swap alters 2 heats (~9%), so cap=5% permits 0 pair swaps (yielding JIT+parallel only) and cap=10% is the minimal active re-sequencing tier.",
+    "four_scenarios_breakdown": {
+      "S1_tap_delay_10_25": {
+        "cap_0pct": {
+          "cap_pct": 0,
+          "wait_reduction_pct": 10.44,
+          "break_cast_reduction_pct": 11.43,
+          "mean_break_casts": 6.2,
+          "actual_reseq_pct": 0.0,
+          "mean_solve_time_ms": 31.07
+        },
+        "cap_5pct": {
+          "cap_pct": 5,
+          "wait_reduction_pct": 29.13,
+          "break_cast_reduction_pct": 12.86,
+          "mean_break_casts": 6.1,
+          "actual_reseq_pct": 0.0,
+          "mean_solve_time_ms": 44.15
+        },
+        "cap_10pct": {
+          "cap_pct": 10,
+          "wait_reduction_pct": 36.44,
+          "break_cast_reduction_pct": 17.14,
+          "mean_break_casts": 5.8,
+          "actual_reseq_pct": 4.0,
+          "mean_solve_time_ms": 52.7
+        },
+        "cap_20pct": {
+          "cap_pct": 20,
+          "wait_reduction_pct": 36.15,
+          "break_cast_reduction_pct": 17.14,
+          "mean_break_casts": 5.8,
+          "actual_reseq_pct": 6.02,
+          "mean_solve_time_ms": 117.53
+        },
+        "cap_100pct": {
+          "cap_pct": 100,
+          "wait_reduction_pct": 44.5,
+          "break_cast_reduction_pct": 18.57,
+          "mean_break_casts": 5.7,
+          "actual_reseq_pct": 6.02,
+          "mean_solve_time_ms": 148.69
+        }
+      },
+      "S2_argon_hold_plus15": {
+        "cap_0pct": {
+          "cap_pct": 0,
+          "wait_reduction_pct": 14.33,
+          "break_cast_reduction_pct": 6.06,
+          "mean_break_casts": 6.2,
+          "actual_reseq_pct": 0.0,
+          "mean_solve_time_ms": 31.59
+        },
+        "cap_5pct": {
+          "cap_pct": 5,
+          "wait_reduction_pct": 32.59,
+          "break_cast_reduction_pct": 7.58,
+          "mean_break_casts": 6.1,
+          "actual_reseq_pct": 0.0,
+          "mean_solve_time_ms": 43.27
+        },
+        "cap_10pct": {
+          "cap_pct": 10,
+          "wait_reduction_pct": 37.01,
+          "break_cast_reduction_pct": 9.09,
+          "mean_break_casts": 6.0,
+          "actual_reseq_pct": 3.2,
+          "mean_solve_time_ms": 56.14
+        },
+        "cap_20pct": {
+          "cap_pct": 20,
+          "wait_reduction_pct": 37.19,
+          "break_cast_reduction_pct": 9.09,
+          "mean_break_casts": 6.0,
+          "actual_reseq_pct": 5.59,
+          "mean_solve_time_ms": 129.06
+        },
+        "cap_100pct": {
+          "cap_pct": 100,
+          "wait_reduction_pct": 46.33,
+          "break_cast_reduction_pct": 9.09,
+          "mean_break_casts": 6.0,
+          "actual_reseq_pct": 3.59,
+          "mean_solve_time_ms": 150.52
+        }
+      },
+      "S3_lf1_fault_30_45": {
+        "cap_0pct": {
+          "cap_pct": 0,
+          "wait_reduction_pct": 19.6,
+          "break_cast_reduction_pct": 14.86,
+          "mean_break_casts": 6.3,
+          "actual_reseq_pct": 0.0,
+          "mean_solve_time_ms": 28.8
+        },
+        "cap_5pct": {
+          "cap_pct": 5,
+          "wait_reduction_pct": 37.1,
+          "break_cast_reduction_pct": 17.57,
+          "mean_break_casts": 6.1,
+          "actual_reseq_pct": 0.0,
+          "mean_solve_time_ms": 40.43
+        },
+        "cap_10pct": {
+          "cap_pct": 10,
+          "wait_reduction_pct": 42.51,
+          "break_cast_reduction_pct": 20.27,
+          "mean_break_casts": 5.9,
+          "actual_reseq_pct": 4.0,
+          "mean_solve_time_ms": 51.38
+        },
+        "cap_20pct": {
+          "cap_pct": 20,
+          "wait_reduction_pct": 42.49,
+          "break_cast_reduction_pct": 20.27,
+          "mean_break_casts": 5.9,
+          "actual_reseq_pct": 4.39,
+          "mean_solve_time_ms": 116.32
+        },
+        "cap_100pct": {
+          "cap_pct": 100,
+          "wait_reduction_pct": 46.4,
+          "break_cast_reduction_pct": 20.27,
+          "mean_break_casts": 5.9,
+          "actual_reseq_pct": 4.39,
+          "mean_solve_time_ms": 125.5
+        }
+      },
+      "S4_crane3_fault_30": {
+        "cap_0pct": {
+          "cap_pct": 0,
+          "wait_reduction_pct": 8.98,
+          "break_cast_reduction_pct": 4.17,
+          "mean_break_casts": 6.9,
+          "actual_reseq_pct": 0.0,
+          "mean_solve_time_ms": 29.16
+        },
+        "cap_5pct": {
+          "cap_pct": 5,
+          "wait_reduction_pct": 23.18,
+          "break_cast_reduction_pct": 13.89,
+          "mean_break_casts": 6.2,
+          "actual_reseq_pct": 0.0,
+          "mean_solve_time_ms": 37.54
+        },
+        "cap_10pct": {
+          "cap_pct": 10,
+          "wait_reduction_pct": 30.19,
+          "break_cast_reduction_pct": 15.28,
+          "mean_break_casts": 6.1,
+          "actual_reseq_pct": 3.2,
+          "mean_solve_time_ms": 45.53
+        },
+        "cap_20pct": {
+          "cap_pct": 20,
+          "wait_reduction_pct": 30.19,
+          "break_cast_reduction_pct": 15.28,
+          "mean_break_casts": 6.1,
+          "actual_reseq_pct": 4.39,
+          "mean_solve_time_ms": 101.35
+        },
+        "cap_100pct": {
+          "cap_pct": 100,
+          "wait_reduction_pct": 40.57,
+          "break_cast_reduction_pct": 13.89,
+          "mean_break_casts": 6.2,
+          "actual_reseq_pct": 3.59,
+          "mean_solve_time_ms": 113.59
+        }
+      }
+    },
+    "four_scenarios_pareto_curve": [
+      {
+        "cap_pct": 0,
+        "wait_reduction_pct": 13.34,
+        "break_cast_reduction_pct": 9.13,
+        "actual_reseq_pct": 0.0,
+        "mean_solve_time_ms": 30.15
+      },
+      {
+        "cap_pct": 5,
+        "wait_reduction_pct": 30.5,
+        "break_cast_reduction_pct": 12.97,
+        "actual_reseq_pct": 0.0,
+        "mean_solve_time_ms": 41.35
+      },
+      {
+        "cap_pct": 10,
+        "wait_reduction_pct": 36.54,
+        "break_cast_reduction_pct": 15.45,
+        "actual_reseq_pct": 3.6,
+        "mean_solve_time_ms": 51.44
+      },
+      {
+        "cap_pct": 20,
+        "wait_reduction_pct": 36.51,
+        "break_cast_reduction_pct": 15.45,
+        "actual_reseq_pct": 5.1,
+        "mean_solve_time_ms": 116.06
+      },
+      {
+        "cap_pct": 100,
+        "wait_reduction_pct": 44.45,
+        "break_cast_reduction_pct": 15.46,
+        "actual_reseq_pct": 4.4,
+        "mean_solve_time_ms": 134.58
+      }
+    ],
+    "all_52_windows_pareto_curve": [
+      {
+        "cap_pct": 0,
+        "mean_wait_reduction_pct": 16.69,
+        "median_wait_reduction_pct": 14.56,
+        "mean_wait_reduction_min_per_window": 59.74,
+        "total_break_casts_after": 318,
+        "total_break_casts_reduced": 54,
+        "break_cast_reduction_pct": 14.52,
+        "mean_actual_reseq_pct": 0.0,
+        "max_actual_reseq_pct": 0.0,
+        "mean_solve_time_ms": 34.16,
+        "p95_solve_time_ms": 50.69
+      },
+      {
+        "cap_pct": 5,
+        "mean_wait_reduction_pct": 38.95,
+        "median_wait_reduction_pct": 38.56,
+        "mean_wait_reduction_min_per_window": 131.31,
+        "total_break_casts_after": 307,
+        "total_break_casts_reduced": 65,
+        "break_cast_reduction_pct": 17.47,
+        "mean_actual_reseq_pct": 0.0,
+        "max_actual_reseq_pct": 0.0,
+        "mean_solve_time_ms": 45.94,
+        "p95_solve_time_ms": 72.11
+      },
+      {
+        "cap_pct": 10,
+        "mean_wait_reduction_pct": 42.52,
+        "median_wait_reduction_pct": 41.18,
+        "mean_wait_reduction_min_per_window": 146.66,
+        "total_break_casts_after": 301,
+        "total_break_casts_reduced": 71,
+        "break_cast_reduction_pct": 19.09,
+        "mean_actual_reseq_pct": 3.39,
+        "max_actual_reseq_pct": 10.0,
+        "mean_solve_time_ms": 53.89,
+        "p95_solve_time_ms": 85.62
+      },
+      {
+        "cap_pct": 20,
+        "mean_wait_reduction_pct": 46.32,
+        "median_wait_reduction_pct": 47.3,
+        "mean_wait_reduction_min_per_window": 164.8,
+        "total_break_casts_after": 298,
+        "total_break_casts_reduced": 74,
+        "break_cast_reduction_pct": 19.89,
+        "mean_actual_reseq_pct": 4.94,
+        "max_actual_reseq_pct": 19.05,
+        "mean_solve_time_ms": 119.02,
+        "p95_solve_time_ms": 182.83
+      },
+      {
+        "cap_pct": 100,
+        "mean_wait_reduction_pct": 53.32,
+        "median_wait_reduction_pct": 54.21,
+        "mean_wait_reduction_min_per_window": 188.52,
+        "total_break_casts_after": 293,
+        "total_break_casts_reduced": 79,
+        "break_cast_reduction_pct": 21.24,
+        "mean_actual_reseq_pct": 5.12,
+        "max_actual_reseq_pct": 29.17,
+        "mean_solve_time_ms": 156.87,
+        "p95_solve_time_ms": 224.73
+      }
+    ]
+  },
+  "E6_exogenous_ofat_sensitivity": {
+    "n_representative_windows": 15,
+    "window_ids": [
+      0,
+      3,
+      7,
+      10,
+      14,
+      18,
+      21,
+      25,
+      29,
+      32,
+      36,
+      40,
+      43,
+      47,
+      51
+    ],
+    "ofat_factors": {
+      "station_pitch_and_speed": {
+        "description": "-20% / Baseline / +20%",
+        "levels": [
+          {
+            "level": 0.8,
+            "b_star_min": 9,
+            "b_star_robust_obj": 52.154,
+            "b6_robust_obj": 53.0,
+            "gap_at_b6_vs_bstar_pct": 1.62,
+            "b6_beats_b0": true,
+            "b_curve": [
+              {
+                "b_min": 0,
+                "mean_total_wait_min": 25.96,
+                "cast_break_rate": 0.2522,
+                "cvar95_eff_risk": 64.532,
+                "robust_objective": 53.721
+              },
+              {
+                "b_min": 3,
+                "mean_total_wait_min": 26.726,
+                "cast_break_rate": 0.2305,
+                "cvar95_eff_risk": 62.873,
+                "robust_objective": 52.665
+              },
+              {
+                "b_min": 6,
+                "mean_total_wait_min": 26.95,
+                "cast_break_rate": 0.2207,
+                "cvar95_eff_risk": 63.913,
+                "robust_objective": 53.0
+              },
+              {
+                "b_min": 9,
+                "mean_total_wait_min": 27.447,
+                "cast_break_rate": 0.2008,
+                "cvar95_eff_risk": 62.804,
+                "robust_objective": 52.154
+              },
+              {
+                "b_min": 12,
+                "mean_total_wait_min": 28.151,
+                "cast_break_rate": 0.1908,
+                "cvar95_eff_risk": 63.969,
+                "robust_objective": 52.832
+              },
+              {
+                "b_min": 15,
+                "mean_total_wait_min": 29.135,
+                "cast_break_rate": 0.184,
+                "cvar95_eff_risk": 63.095,
+                "robust_objective": 52.731
+              }
+            ],
+            "strategy_ranking": {
+              "tiers": {
+                "Tier 0": {
+                  "mean_wait_per_heat_min": 12.37,
+                  "wait_reduction_pct": 0.0,
+                  "mean_break_casts": 7.2,
+                  "mean_composite_score": 838.48
+                },
+                "Tier 1": {
+                  "mean_wait_per_heat_min": 12.245,
+                  "wait_reduction_pct": 1.06,
+                  "mean_break_casts": 7.53,
+                  "mean_composite_score": 861.87
+                },
+                "Tier 2": {
+                  "mean_wait_per_heat_min": 10.642,
+                  "wait_reduction_pct": 12.87,
+                  "mean_break_casts": 6.53,
+                  "mean_composite_score": 747.95
+                },
+                "Tier 3": {
+                  "mean_wait_per_heat_min": 7.062,
+                  "wait_reduction_pct": 43.08,
+                  "mean_break_casts": 6.33,
+                  "mean_composite_score": 654.67
+                }
+              },
+              "ranking_order_by_wait": "Tier3 > Tier2 > Tier1 >= Tier0",
+              "ranking_order_by_composite": "Tier3 > Tier2 > Tier1/Tier0"
+            }
+          },
+          {
+            "level": 1.0,
+            "b_star_min": 3,
+            "b_star_robust_obj": 53.416,
+            "b6_robust_obj": 54.046,
+            "gap_at_b6_vs_bstar_pct": 1.18,
+            "b6_beats_b0": true,
+            "b_curve": [
+              {
+                "b_min": 0,
+                "mean_total_wait_min": 26.63,
+                "cast_break_rate": 0.2594,
+                "cvar95_eff_risk": 65.252,
+                "robust_objective": 54.753
+              },
+              {
+                "b_min": 3,
+                "mean_total_wait_min": 27.327,
+                "cast_break_rate": 0.2326,
+                "cvar95_eff_risk": 63.491,
+                "robust_objective": 53.416
+              },
+              {
+                "b_min": 6,
+                "mean_total_wait_min": 27.586,
+                "cast_break_rate": 0.2266,
+                "cvar95_eff_risk": 64.845,
+                "robust_objective": 54.046
+              },
+              {
+                "b_min": 9,
+                "mean_total_wait_min": 27.987,
+                "cast_break_rate": 0.2022,
+                "cvar95_eff_risk": 64.85,
+                "robust_objective": 53.572
+              },
+              {
+                "b_min": 12,
+                "mean_total_wait_min": 28.646,
+                "cast_break_rate": 0.1962,
+                "cvar95_eff_risk": 64.15,
+                "robust_objective": 53.425
+              },
+              {
+                "b_min": 15,
+                "mean_total_wait_min": 29.613,
+                "cast_break_rate": 0.1886,
+                "cvar95_eff_risk": 63.985,
+                "robust_objective": 53.677
+              }
+            ],
+            "strategy_ranking": {
+              "tiers": {
+                "Tier 0": {
+                  "mean_wait_per_heat_min": 12.075,
+                  "wait_reduction_pct": 0.0,
+                  "mean_break_casts": 7.8,
+                  "mean_composite_score": 878.69
+                },
+                "Tier 1": {
+                  "mean_wait_per_heat_min": 12.343,
+                  "wait_reduction_pct": -2.81,
+                  "mean_break_casts": 7.33,
+                  "mean_composite_score": 847.1
+                },
+                "Tier 2": {
+                  "mean_wait_per_heat_min": 10.712,
+                  "wait_reduction_pct": 10.51,
+                  "mean_break_casts": 6.47,
+                  "mean_composite_score": 743.38
+                },
+                "Tier 3": {
+                  "mean_wait_per_heat_min": 7.299,
+                  "wait_reduction_pct": 40.38,
+                  "mean_break_casts": 6.2,
+                  "mean_composite_score": 648.56
+                }
+              },
+              "ranking_order_by_wait": "INVERTED",
+              "ranking_order_by_composite": "Tier3 > Tier2 > Tier1/Tier0"
+            }
+          },
+          {
+            "level": 1.2,
+            "b_star_min": 12,
+            "b_star_robust_obj": 54.582,
+            "b6_robust_obj": 55.207,
+            "gap_at_b6_vs_bstar_pct": 1.15,
+            "b6_beats_b0": true,
+            "b_curve": [
+              {
+                "b_min": 0,
+                "mean_total_wait_min": 27.625,
+                "cast_break_rate": 0.2588,
+                "cvar95_eff_risk": 68.47,
+                "robust_objective": 56.921
+              },
+              {
+                "b_min": 3,
+                "mean_total_wait_min": 28.188,
+                "cast_break_rate": 0.2346,
+                "cvar95_eff_risk": 65.63,
+                "robust_objective": 55.07
+              },
+              {
+                "b_min": 6,
+                "mean_total_wait_min": 28.501,
+                "cast_break_rate": 0.2227,
+                "cvar95_eff_risk": 66.247,
+                "robust_objective": 55.207
+              },
+              {
+                "b_min": 9,
+                "mean_total_wait_min": 28.921,
+                "cast_break_rate": 0.208,
+                "cvar95_eff_risk": 65.725,
+                "robust_objective": 54.785
+              },
+              {
+                "b_min": 12,
+                "mean_total_wait_min": 29.433,
+                "cast_break_rate": 0.2009,
+                "cvar95_eff_risk": 65.228,
+                "robust_objective": 54.582
+              },
+              {
+                "b_min": 15,
+                "mean_total_wait_min": 30.454,
+                "cast_break_rate": 0.1923,
+                "cvar95_eff_risk": 65.854,
+                "robust_objective": 55.212
+              }
+            ],
+            "strategy_ranking": {
+              "tiers": {
+                "Tier 0": {
+                  "mean_wait_per_heat_min": 12.664,
+                  "wait_reduction_pct": 0.0,
+                  "mean_break_casts": 7.33,
+                  "mean_composite_score": 853.92
+                },
+                "Tier 1": {
+                  "mean_wait_per_heat_min": 12.201,
+                  "wait_reduction_pct": 3.38,
+                  "mean_break_casts": 7.4,
+                  "mean_composite_score": 849.52
+                },
+                "Tier 2": {
+                  "mean_wait_per_heat_min": 10.399,
+                  "wait_reduction_pct": 17.27,
+                  "mean_break_casts": 6.67,
+                  "mean_composite_score": 752.11
+                },
+                "Tier 3": {
+                  "mean_wait_per_heat_min": 7.77,
+                  "wait_reduction_pct": 39.3,
+                  "mean_break_casts": 6.33,
+                  "mean_composite_score": 669.04
+                }
+              },
+              "ranking_order_by_wait": "Tier3 > Tier2 > Tier1 >= Tier0",
+              "ranking_order_by_composite": "Tier3 > Tier2 > Tier1/Tier0"
+            }
+          }
+        ],
+        "b_star_values": [
+          9,
+          3,
+          12
+        ],
+        "rank_preserved_all_levels": true
+      },
+      "crane_hoist_time": {
+        "description": "1.6 / 2.0 / 2.4 min (±20%)",
+        "levels": [
+          {
+            "level": 1.6,
+            "b_star_min": 9,
+            "b_star_robust_obj": 52.403,
+            "b6_robust_obj": 52.838,
+            "gap_at_b6_vs_bstar_pct": 0.83,
+            "b6_beats_b0": true,
+            "b_curve": [
+              {
+                "b_min": 0,
+                "mean_total_wait_min": 26.138,
+                "cast_break_rate": 0.2556,
+                "cvar95_eff_risk": 65.606,
+                "robust_objective": 54.474
+              },
+              {
+                "b_min": 3,
+                "mean_total_wait_min": 26.903,
+                "cast_break_rate": 0.2296,
+                "cvar95_eff_risk": 62.739,
+                "robust_objective": 52.663
+              },
+              {
+                "b_min": 6,
+                "mean_total_wait_min": 27.031,
+                "cast_break_rate": 0.2198,
+                "cvar95_eff_risk": 63.537,
+                "robust_objective": 52.838
+              },
+              {
+                "b_min": 9,
+                "mean_total_wait_min": 27.633,
+                "cast_break_rate": 0.2032,
+                "cvar95_eff_risk": 62.97,
+                "robust_objective": 52.403
+              },
+              {
+                "b_min": 12,
+                "mean_total_wait_min": 28.339,
+                "cast_break_rate": 0.1898,
+                "cvar95_eff_risk": 63.839,
+                "robust_objective": 52.855
+              },
+              {
+                "b_min": 15,
+                "mean_total_wait_min": 29.196,
+                "cast_break_rate": 0.1852,
+                "cvar95_eff_risk": 64.101,
+                "robust_objective": 53.326
+              }
+            ],
+            "strategy_ranking": {
+              "tiers": {
+                "Tier 0": {
+                  "mean_wait_per_heat_min": 12.55,
+                  "wait_reduction_pct": 0.0,
+                  "mean_break_casts": 7.33,
+                  "mean_composite_score": 853.22
+                },
+                "Tier 1": {
+                  "mean_wait_per_heat_min": 12.125,
+                  "wait_reduction_pct": 3.22,
+                  "mean_break_casts": 7.6,
+                  "mean_composite_score": 864.97
+                },
+                "Tier 2": {
+                  "mean_wait_per_heat_min": 10.343,
+                  "wait_reduction_pct": 15.91,
+                  "mean_break_casts": 6.53,
+                  "mean_composite_score": 741.51
+                },
+                "Tier 3": {
+                  "mean_wait_per_heat_min": 7.383,
+                  "wait_reduction_pct": 41.09,
+                  "mean_break_casts": 6.33,
+                  "mean_composite_score": 662.91
+                }
+              },
+              "ranking_order_by_wait": "Tier3 > Tier2 > Tier1 >= Tier0",
+              "ranking_order_by_composite": "Tier3 > Tier2 > Tier1/Tier0"
+            }
+          },
+          {
+            "level": 2.0,
+            "b_star_min": 3,
+            "b_star_robust_obj": 53.416,
+            "b6_robust_obj": 54.046,
+            "gap_at_b6_vs_bstar_pct": 1.18,
+            "b6_beats_b0": true,
+            "b_curve": [
+              {
+                "b_min": 0,
+                "mean_total_wait_min": 26.63,
+                "cast_break_rate": 0.2594,
+                "cvar95_eff_risk": 65.252,
+                "robust_objective": 54.753
+              },
+              {
+                "b_min": 3,
+                "mean_total_wait_min": 27.327,
+                "cast_break_rate": 0.2326,
+                "cvar95_eff_risk": 63.491,
+                "robust_objective": 53.416
+              },
+              {
+                "b_min": 6,
+                "mean_total_wait_min": 27.586,
+                "cast_break_rate": 0.2266,
+                "cvar95_eff_risk": 64.845,
+                "robust_objective": 54.046
+              },
+              {
+                "b_min": 9,
+                "mean_total_wait_min": 27.987,
+                "cast_break_rate": 0.2022,
+                "cvar95_eff_risk": 64.85,
+                "robust_objective": 53.572
+              },
+              {
+                "b_min": 12,
+                "mean_total_wait_min": 28.646,
+                "cast_break_rate": 0.1962,
+                "cvar95_eff_risk": 64.15,
+                "robust_objective": 53.425
+              },
+              {
+                "b_min": 15,
+                "mean_total_wait_min": 29.613,
+                "cast_break_rate": 0.1886,
+                "cvar95_eff_risk": 63.985,
+                "robust_objective": 53.677
+              }
+            ],
+            "strategy_ranking": {
+              "tiers": {
+                "Tier 0": {
+                  "mean_wait_per_heat_min": 12.075,
+                  "wait_reduction_pct": 0.0,
+                  "mean_break_casts": 7.8,
+                  "mean_composite_score": 878.69
+                },
+                "Tier 1": {
+                  "mean_wait_per_heat_min": 12.343,
+                  "wait_reduction_pct": -2.81,
+                  "mean_break_casts": 7.33,
+                  "mean_composite_score": 847.1
+                },
+                "Tier 2": {
+                  "mean_wait_per_heat_min": 10.712,
+                  "wait_reduction_pct": 10.51,
+                  "mean_break_casts": 6.47,
+                  "mean_composite_score": 743.38
+                },
+                "Tier 3": {
+                  "mean_wait_per_heat_min": 7.299,
+                  "wait_reduction_pct": 40.38,
+                  "mean_break_casts": 6.2,
+                  "mean_composite_score": 648.56
+                }
+              },
+              "ranking_order_by_wait": "INVERTED",
+              "ranking_order_by_composite": "Tier3 > Tier2 > Tier1/Tier0"
+            }
+          },
+          {
+            "level": 2.4,
+            "b_star_min": 12,
+            "b_star_robust_obj": 54.115,
+            "b6_robust_obj": 55.085,
+            "gap_at_b6_vs_bstar_pct": 1.79,
+            "b6_beats_b0": true,
+            "b_curve": [
+              {
+                "b_min": 0,
+                "mean_total_wait_min": 27.368,
+                "cast_break_rate": 0.2559,
+                "cvar95_eff_risk": 66.025,
+                "robust_objective": 55.466
+              },
+              {
+                "b_min": 3,
+                "mean_total_wait_min": 28.073,
+                "cast_break_rate": 0.2349,
+                "cvar95_eff_risk": 65.67,
+                "robust_objective": 55.034
+              },
+              {
+                "b_min": 6,
+                "mean_total_wait_min": 28.393,
+                "cast_break_rate": 0.2202,
+                "cvar95_eff_risk": 66.292,
+                "robust_objective": 55.085
+              },
+              {
+                "b_min": 9,
+                "mean_total_wait_min": 28.855,
+                "cast_break_rate": 0.2028,
+                "cvar95_eff_risk": 65.468,
+                "robust_objective": 54.453
+              },
+              {
+                "b_min": 12,
+                "mean_total_wait_min": 29.441,
+                "cast_break_rate": 0.1991,
+                "cvar95_eff_risk": 64.354,
+                "robust_objective": 54.115
+              },
+              {
+                "b_min": 15,
+                "mean_total_wait_min": 30.336,
+                "cast_break_rate": 0.1918,
+                "cvar95_eff_risk": 66.417,
+                "robust_objective": 55.425
+              }
+            ],
+            "strategy_ranking": {
+              "tiers": {
+                "Tier 0": {
+                  "mean_wait_per_heat_min": 12.278,
+                  "wait_reduction_pct": 0.0,
+                  "mean_break_casts": 7.53,
+                  "mean_composite_score": 862.0
+                },
+                "Tier 1": {
+                  "mean_wait_per_heat_min": 12.199,
+                  "wait_reduction_pct": 0.86,
+                  "mean_break_casts": 7.47,
+                  "mean_composite_score": 855.15
+                },
+                "Tier 2": {
+                  "mean_wait_per_heat_min": 10.506,
+                  "wait_reduction_pct": 13.67,
+                  "mean_break_casts": 6.67,
+                  "mean_composite_score": 755.17
+                },
+                "Tier 3": {
+                  "mean_wait_per_heat_min": 7.376,
+                  "wait_reduction_pct": 40.59,
+                  "mean_break_casts": 6.2,
+                  "mean_composite_score": 653.4
+                }
+              },
+              "ranking_order_by_wait": "Tier3 > Tier2 > Tier1 >= Tier0",
+              "ranking_order_by_composite": "Tier3 > Tier2 > Tier1/Tier0"
+            }
+          }
+        ],
+        "b_star_values": [
+          9,
+          3,
+          12
+        ],
+        "rank_preserved_all_levels": true
+      },
+      "hot_repair_turnaround": {
+        "description": "-20% / Baseline / +20%",
+        "levels": [
+          {
+            "level": 0.8,
+            "b_star_min": 12,
+            "b_star_robust_obj": 53.398,
+            "b6_robust_obj": 53.808,
+            "gap_at_b6_vs_bstar_pct": 0.77,
+            "b6_beats_b0": true,
+            "b_curve": [
+              {
+                "b_min": 0,
+                "mean_total_wait_min": 26.704,
+                "cast_break_rate": 0.2578,
+                "cvar95_eff_risk": 65.415,
+                "robust_objective": 54.827
+              },
+              {
+                "b_min": 3,
+                "mean_total_wait_min": 27.332,
+                "cast_break_rate": 0.2326,
+                "cvar95_eff_risk": 63.887,
+                "robust_objective": 53.615
+              },
+              {
+                "b_min": 6,
+                "mean_total_wait_min": 27.601,
+                "cast_break_rate": 0.2256,
+                "cvar95_eff_risk": 64.43,
+                "robust_objective": 53.808
+              },
+              {
+                "b_min": 9,
+                "mean_total_wait_min": 27.975,
+                "cast_break_rate": 0.2016,
+                "cvar95_eff_risk": 64.878,
+                "robust_objective": 53.567
+              },
+              {
+                "b_min": 12,
+                "mean_total_wait_min": 28.64,
+                "cast_break_rate": 0.1954,
+                "cvar95_eff_risk": 64.152,
+                "robust_objective": 53.398
+              },
+              {
+                "b_min": 15,
+                "mean_total_wait_min": 29.645,
+                "cast_break_rate": 0.1892,
+                "cvar95_eff_risk": 63.988,
+                "robust_objective": 53.715
+              }
+            ],
+            "strategy_ranking": {
+              "tiers": {
+                "Tier 0": {
+                  "mean_wait_per_heat_min": 12.075,
+                  "wait_reduction_pct": 0.0,
+                  "mean_break_casts": 7.8,
+                  "mean_composite_score": 878.69
+                },
+                "Tier 1": {
+                  "mean_wait_per_heat_min": 12.343,
+                  "wait_reduction_pct": -2.81,
+                  "mean_break_casts": 7.33,
+                  "mean_composite_score": 847.1
+                },
+                "Tier 2": {
+                  "mean_wait_per_heat_min": 10.712,
+                  "wait_reduction_pct": 10.51,
+                  "mean_break_casts": 6.47,
+                  "mean_composite_score": 743.38
+                },
+                "Tier 3": {
+                  "mean_wait_per_heat_min": 7.299,
+                  "wait_reduction_pct": 40.38,
+                  "mean_break_casts": 6.2,
+                  "mean_composite_score": 648.56
+                }
+              },
+              "ranking_order_by_wait": "INVERTED",
+              "ranking_order_by_composite": "Tier3 > Tier2 > Tier1/Tier0"
+            }
+          },
+          {
+            "level": 1.0,
+            "b_star_min": 3,
+            "b_star_robust_obj": 53.416,
+            "b6_robust_obj": 54.046,
+            "gap_at_b6_vs_bstar_pct": 1.18,
+            "b6_beats_b0": true,
+            "b_curve": [
+              {
+                "b_min": 0,
+                "mean_total_wait_min": 26.63,
+                "cast_break_rate": 0.2594,
+                "cvar95_eff_risk": 65.252,
+                "robust_objective": 54.753
+              },
+              {
+                "b_min": 3,
+                "mean_total_wait_min": 27.327,
+                "cast_break_rate": 0.2326,
+                "cvar95_eff_risk": 63.491,
+                "robust_objective": 53.416
+              },
+              {
+                "b_min": 6,
+                "mean_total_wait_min": 27.586,
+                "cast_break_rate": 0.2266,
+                "cvar95_eff_risk": 64.845,
+                "robust_objective": 54.046
+              },
+              {
+                "b_min": 9,
+                "mean_total_wait_min": 27.987,
+                "cast_break_rate": 0.2022,
+                "cvar95_eff_risk": 64.85,
+                "robust_objective": 53.572
+              },
+              {
+                "b_min": 12,
+                "mean_total_wait_min": 28.646,
+                "cast_break_rate": 0.1962,
+                "cvar95_eff_risk": 64.15,
+                "robust_objective": 53.425
+              },
+              {
+                "b_min": 15,
+                "mean_total_wait_min": 29.613,
+                "cast_break_rate": 0.1886,
+                "cvar95_eff_risk": 63.985,
+                "robust_objective": 53.677
+              }
+            ],
+            "strategy_ranking": {
+              "tiers": {
+                "Tier 0": {
+                  "mean_wait_per_heat_min": 12.075,
+                  "wait_reduction_pct": 0.0,
+                  "mean_break_casts": 7.8,
+                  "mean_composite_score": 878.69
+                },
+                "Tier 1": {
+                  "mean_wait_per_heat_min": 12.343,
+                  "wait_reduction_pct": -2.81,
+                  "mean_break_casts": 7.33,
+                  "mean_composite_score": 847.1
+                },
+                "Tier 2": {
+                  "mean_wait_per_heat_min": 10.712,
+                  "wait_reduction_pct": 10.51,
+                  "mean_break_casts": 6.47,
+                  "mean_composite_score": 743.38
+                },
+                "Tier 3": {
+                  "mean_wait_per_heat_min": 7.299,
+                  "wait_reduction_pct": 40.38,
+                  "mean_break_casts": 6.2,
+                  "mean_composite_score": 648.56
+                }
+              },
+              "ranking_order_by_wait": "INVERTED",
+              "ranking_order_by_composite": "Tier3 > Tier2 > Tier1/Tier0"
+            }
+          },
+          {
+            "level": 1.2,
+            "b_star_min": 12,
+            "b_star_robust_obj": 53.418,
+            "b6_robust_obj": 54.04,
+            "gap_at_b6_vs_bstar_pct": 1.16,
+            "b6_beats_b0": true,
+            "b_curve": [
+              {
+                "b_min": 0,
+                "mean_total_wait_min": 26.617,
+                "cast_break_rate": 0.2594,
+                "cvar95_eff_risk": 65.373,
+                "robust_objective": 54.803
+              },
+              {
+                "b_min": 3,
+                "mean_total_wait_min": 27.295,
+                "cast_break_rate": 0.2323,
+                "cvar95_eff_risk": 63.683,
+                "robust_objective": 53.483
+              },
+              {
+                "b_min": 6,
+                "mean_total_wait_min": 27.637,
+                "cast_break_rate": 0.2263,
+                "cvar95_eff_risk": 64.817,
+                "robust_objective": 54.04
+              },
+              {
+                "b_min": 9,
+                "mean_total_wait_min": 27.974,
+                "cast_break_rate": 0.2028,
+                "cvar95_eff_risk": 65.332,
+                "robust_objective": 53.823
+              },
+              {
+                "b_min": 12,
+                "mean_total_wait_min": 28.628,
+                "cast_break_rate": 0.1962,
+                "cvar95_eff_risk": 64.15,
+                "robust_objective": 53.418
+              },
+              {
+                "b_min": 15,
+                "mean_total_wait_min": 29.61,
+                "cast_break_rate": 0.1878,
+                "cvar95_eff_risk": 63.985,
+                "robust_objective": 53.646
+              }
+            ],
+            "strategy_ranking": {
+              "tiers": {
+                "Tier 0": {
+                  "mean_wait_per_heat_min": 12.075,
+                  "wait_reduction_pct": 0.0,
+                  "mean_break_casts": 7.8,
+                  "mean_composite_score": 878.69
+                },
+                "Tier 1": {
+                  "mean_wait_per_heat_min": 12.343,
+                  "wait_reduction_pct": -2.81,
+                  "mean_break_casts": 7.33,
+                  "mean_composite_score": 847.1
+                },
+                "Tier 2": {
+                  "mean_wait_per_heat_min": 10.712,
+                  "wait_reduction_pct": 10.51,
+                  "mean_break_casts": 6.47,
+                  "mean_composite_score": 743.38
+                },
+                "Tier 3": {
+                  "mean_wait_per_heat_min": 7.299,
+                  "wait_reduction_pct": 40.38,
+                  "mean_break_casts": 6.2,
+                  "mean_composite_score": 648.56
+                }
+              },
+              "ranking_order_by_wait": "INVERTED",
+              "ranking_order_by_composite": "Tier3 > Tier2 > Tier1/Tier0"
+            }
+          }
+        ],
+        "b_star_values": [
+          12,
+          3,
+          12
+        ],
+        "rank_preserved_all_levels": true
+      },
+      "break_cast_penalty_P": {
+        "description": "P in {40, 80, 120, 160}",
+        "levels": [
+          {
+            "level": 40.0,
+            "b_star_min": 6,
+            "b_star_robust_obj": 48.218,
+            "b6_robust_obj": 48.218,
+            "gap_at_b6_vs_bstar_pct": 0.0,
+            "b6_beats_b0": true,
+            "b_curve": [
+              {
+                "b_min": 0,
+                "mean_total_wait_min": 26.63,
+                "cast_break_rate": 0.2594,
+                "cvar95_eff_risk": 57.709,
+                "robust_objective": 48.387
+              },
+              {
+                "b_min": 3,
+                "mean_total_wait_min": 27.327,
+                "cast_break_rate": 0.2326,
+                "cvar95_eff_risk": 57.892,
+                "robust_objective": 48.291
+              },
+              {
+                "b_min": 6,
+                "mean_total_wait_min": 27.586,
+                "cast_break_rate": 0.2266,
+                "cvar95_eff_risk": 57.722,
+                "robust_objective": 48.218
+              },
+              {
+                "b_min": 9,
+                "mean_total_wait_min": 27.987,
+                "cast_break_rate": 0.2022,
+                "cvar95_eff_risk": 59.346,
+                "robust_objective": 48.799
+              },
+              {
+                "b_min": 12,
+                "mean_total_wait_min": 28.646,
+                "cast_break_rate": 0.1962,
+                "cvar95_eff_risk": 58.844,
+                "robust_objective": 48.81
+              },
+              {
+                "b_min": 15,
+                "mean_total_wait_min": 29.613,
+                "cast_break_rate": 0.1886,
+                "cvar95_eff_risk": 59.554,
+                "robust_objective": 49.576
+              }
+            ],
+            "strategy_ranking": {
+              "tiers": {
+                "Tier 0": {
+                  "mean_wait_per_heat_min": 12.075,
+                  "wait_reduction_pct": 0.0,
+                  "mean_break_casts": 7.8,
+                  "mean_composite_score": 566.69
+                },
+                "Tier 1": {
+                  "mean_wait_per_heat_min": 12.343,
+                  "wait_reduction_pct": -2.81,
+                  "mean_break_casts": 7.33,
+                  "mean_composite_score": 553.77
+                },
+                "Tier 2": {
+                  "mean_wait_per_heat_min": 10.712,
+                  "wait_reduction_pct": 10.51,
+                  "mean_break_casts": 6.47,
+                  "mean_composite_score": 484.72
+                },
+                "Tier 3": {
+                  "mean_wait_per_heat_min": 7.299,
+                  "wait_reduction_pct": 40.38,
+                  "mean_break_casts": 6.2,
+                  "mean_composite_score": 400.56
+                }
+              },
+              "ranking_order_by_wait": "INVERTED",
+              "ranking_order_by_composite": "Tier3 > Tier2 > Tier1/Tier0"
+            }
+          },
+          {
+            "level": 80.0,
+            "b_star_min": 15,
+            "b_star_robust_obj": 58.27,
+            "b6_robust_obj": 60.61,
+            "gap_at_b6_vs_bstar_pct": 4.02,
+            "b6_beats_b0": true,
+            "b_curve": [
+              {
+                "b_min": 0,
+                "mean_total_wait_min": 26.63,
+                "cast_break_rate": 0.2594,
+                "cvar95_eff_risk": 74.253,
+                "robust_objective": 61.848
+              },
+              {
+                "b_min": 3,
+                "mean_total_wait_min": 27.327,
+                "cast_break_rate": 0.2326,
+                "cvar95_eff_risk": 70.057,
+                "robust_objective": 59.025
+              },
+              {
+                "b_min": 6,
+                "mean_total_wait_min": 27.586,
+                "cast_break_rate": 0.2266,
+                "cvar95_eff_risk": 73.442,
+                "robust_objective": 60.61
+              },
+              {
+                "b_min": 9,
+                "mean_total_wait_min": 27.987,
+                "cast_break_rate": 0.2022,
+                "cvar95_eff_risk": 71.571,
+                "robust_objective": 58.954
+              },
+              {
+                "b_min": 12,
+                "mean_total_wait_min": 28.646,
+                "cast_break_rate": 0.1962,
+                "cvar95_eff_risk": 70.103,
+                "robust_objective": 58.363
+              },
+              {
+                "b_min": 15,
+                "mean_total_wait_min": 29.613,
+                "cast_break_rate": 0.1886,
+                "cvar95_eff_risk": 69.398,
+                "robust_objective": 58.27
+              }
+            ],
+            "strategy_ranking": {
+              "tiers": {
+                "Tier 0": {
+                  "mean_wait_per_heat_min": 12.075,
+                  "wait_reduction_pct": 0.0,
+                  "mean_break_casts": 7.8,
+                  "mean_composite_score": 878.69
+                },
+                "Tier 1": {
+                  "mean_wait_per_heat_min": 12.343,
+                  "wait_reduction_pct": -2.81,
+                  "mean_break_casts": 7.33,
+                  "mean_composite_score": 847.1
+                },
+                "Tier 2": {
+                  "mean_wait_per_heat_min": 10.712,
+                  "wait_reduction_pct": 10.51,
+                  "mean_break_casts": 6.47,
+                  "mean_composite_score": 743.38
+                },
+                "Tier 3": {
+                  "mean_wait_per_heat_min": 7.299,
+                  "wait_reduction_pct": 40.38,
+                  "mean_break_casts": 6.2,
+                  "mean_composite_score": 648.56
+                }
+              },
+              "ranking_order_by_wait": "INVERTED",
+              "ranking_order_by_composite": "Tier3 > Tier2 > Tier1/Tier0"
+            }
+          },
+          {
+            "level": 120.0,
+            "b_star_min": 15,
+            "b_star_robust_obj": 69.331,
+            "b6_robust_obj": 74.953,
+            "gap_at_b6_vs_bstar_pct": 8.11,
+            "b6_beats_b0": true,
+            "b_curve": [
+              {
+                "b_min": 0,
+                "mean_total_wait_min": 26.63,
+                "cast_break_rate": 0.2594,
+                "cvar95_eff_risk": 92.578,
+                "robust_objective": 76.2
+              },
+              {
+                "b_min": 3,
+                "mean_total_wait_min": 27.327,
+                "cast_break_rate": 0.2326,
+                "cvar95_eff_risk": 86.917,
+                "robust_objective": 72.108
+              },
+              {
+                "b_min": 6,
+                "mean_total_wait_min": 27.586,
+                "cast_break_rate": 0.2266,
+                "cvar95_eff_risk": 93.062,
+                "robust_objective": 74.953
+              },
+              {
+                "b_min": 9,
+                "mean_total_wait_min": 27.987,
+                "cast_break_rate": 0.2022,
+                "cvar95_eff_risk": 88.665,
+                "robust_objective": 71.544
+              },
+              {
+                "b_min": 12,
+                "mean_total_wait_min": 28.646,
+                "cast_break_rate": 0.1962,
+                "cvar95_eff_risk": 85.387,
+                "robust_objective": 69.929
+              },
+              {
+                "b_min": 15,
+                "mean_total_wait_min": 29.613,
+                "cast_break_rate": 0.1886,
+                "cvar95_eff_risk": 83.977,
+                "robust_objective": 69.331
+              }
+            ],
+            "strategy_ranking": {
+              "tiers": {
+                "Tier 0": {
+                  "mean_wait_per_heat_min": 12.075,
+                  "wait_reduction_pct": 0.0,
+                  "mean_break_casts": 7.8,
+                  "mean_composite_score": 1190.69
+                },
+                "Tier 1": {
+                  "mean_wait_per_heat_min": 12.343,
+                  "wait_reduction_pct": -2.81,
+                  "mean_break_casts": 7.33,
+                  "mean_composite_score": 1140.43
+                },
+                "Tier 2": {
+                  "mean_wait_per_heat_min": 10.712,
+                  "wait_reduction_pct": 10.51,
+                  "mean_break_casts": 6.47,
+                  "mean_composite_score": 1002.05
+                },
+                "Tier 3": {
+                  "mean_wait_per_heat_min": 7.299,
+                  "wait_reduction_pct": 40.38,
+                  "mean_break_casts": 6.2,
+                  "mean_composite_score": 896.56
+                }
+              },
+              "ranking_order_by_wait": "INVERTED",
+              "ranking_order_by_composite": "Tier3 > Tier2 > Tier1/Tier0"
+            }
+          },
+          {
+            "level": 160.0,
+            "b_star_min": 15,
+            "b_star_robust_obj": 80.844,
+            "b6_robust_obj": 89.748,
+            "gap_at_b6_vs_bstar_pct": 11.01,
+            "b6_beats_b0": true,
+            "b_curve": [
+              {
+                "b_min": 0,
+                "mean_total_wait_min": 26.63,
+                "cast_break_rate": 0.2594,
+                "cvar95_eff_risk": 111.183,
+                "robust_objective": 90.691
+              },
+              {
+                "b_min": 3,
+                "mean_total_wait_min": 27.327,
+                "cast_break_rate": 0.2326,
+                "cvar95_eff_risk": 105.054,
+                "robust_objective": 85.828
+              },
+              {
+                "b_min": 6,
+                "mean_total_wait_min": 27.586,
+                "cast_break_rate": 0.2266,
+                "cvar95_eff_risk": 113.587,
+                "robust_objective": 89.748
+              },
+              {
+                "b_min": 9,
+                "mean_total_wait_min": 27.987,
+                "cast_break_rate": 0.2022,
+                "cvar95_eff_risk": 106.594,
+                "robust_objective": 84.552
+              },
+              {
+                "b_min": 12,
+                "mean_total_wait_min": 28.646,
+                "cast_break_rate": 0.1962,
+                "cvar95_eff_risk": 101.535,
+                "robust_objective": 81.926
+              },
+              {
+                "b_min": 15,
+                "mean_total_wait_min": 29.613,
+                "cast_break_rate": 0.1886,
+                "cvar95_eff_risk": 99.46,
+                "robust_objective": 80.844
+              }
+            ],
+            "strategy_ranking": {
+              "tiers": {
+                "Tier 0": {
+                  "mean_wait_per_heat_min": 12.075,
+                  "wait_reduction_pct": 0.0,
+                  "mean_break_casts": 7.8,
+                  "mean_composite_score": 1502.69
+                },
+                "Tier 1": {
+                  "mean_wait_per_heat_min": 12.343,
+                  "wait_reduction_pct": -2.81,
+                  "mean_break_casts": 7.33,
+                  "mean_composite_score": 1433.77
+                },
+                "Tier 2": {
+                  "mean_wait_per_heat_min": 10.712,
+                  "wait_reduction_pct": 10.51,
+                  "mean_break_casts": 6.47,
+                  "mean_composite_score": 1260.72
+                },
+                "Tier 3": {
+                  "mean_wait_per_heat_min": 7.299,
+                  "wait_reduction_pct": 40.38,
+                  "mean_break_casts": 6.2,
+                  "mean_composite_score": 1144.56
+                }
+              },
+              "ranking_order_by_wait": "INVERTED",
+              "ranking_order_by_composite": "Tier3 > Tier2 > Tier1/Tier0"
+            }
+          }
+        ],
+        "b_star_values": [
+          6,
+          15,
+          15,
+          15
+        ],
+        "rank_preserved_all_levels": true
+      }
+    },
+    "global_robustness_verdict": {
+      "b_star_range_min": [
+        3,
+        15
+      ],
+      "b_star_mode_min": 12,
+      "all_strategy_rankings_preserved": true
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "generated_at": "2026-11-26 20:31:09",
+  "project": "2027 UESTC MCM Practice Problem B - Steelmaking Ladle Turnover & Scheduling Optimization",
+  "work_dir": "D:\\大学\\美赛\\2027年电子科大美赛模拟赛竞赛题目\\竞赛题目\\B题：炼钢厂钢包周转与排产优化问题",
+  "python_executable": "D:\\anaconda3\\python.exe",
+  "python_version": "3.13.9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "library_versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "matplotlib": "3.10.6",
+    "scikit-learn": "1.7.2",
+    "openpyxl": "3.1.5",
+    "pyarrow": "21.0.0",
+    "Pillow": "12.0.0"
+  },
+  "random_seeds": {
+    "q0_hgbr_split_seed": 42,
+    "q1_milp_ga_seed": 42,
+    "q2_monte_carlo_copula_seed": 42,
+    "q3_disruption_replay_seed": 42,
+    "e4_oof_ml_loop_seed": 42,
+    "e5_e6_robustness_seed": 42
+  },
+  "reproducibility_commands": [
+    "D:\\anaconda3\\python.exe code/exp_q0_clean.py",
+    "D:\\anaconda3\\python.exe code/exp_q1_milp.py",
+    "D:\\anaconda3\\python.exe code/exp_q2_robust.py",
+    "D:\\anaconda3\\python.exe code/exp_q3_reschedule.py",
+    "D:\\anaconda3\\python.exe code/exp_e1_dist_funnel.py",
+    "D:\\anaconda3\\python.exe code/exp_e3_all52.py",
+    "D:\\anaconda3\\python.exe code/exp_e4_ml_loop.py",
+    "D:\\anaconda3\\python.exe code/exp_e5_e6_robustness.py",
+    "D:\\anaconda3\\python.exe code/merge_metrics.py",
+    "D:\\anaconda3\\python.exe code/plot_all.py",
+    "D:\\anaconda3\\python.exe code/verify_p2.py"
+  ],
+  "verified_pipeline_commands": [
+    {
+      "command": "D:\\anaconda3\\python.exe D:\\大学\\美赛\\2027年电子科大美赛模拟赛竞赛题目\\竞赛题目\\B题：炼钢厂钢包周转与排产优化问题\\code\\merge_metrics.py",
+      "returncode": 0,
+      "stdout_tail": [
+        "[OK] Wrote D:\\大学\\美赛\\2027年电子科大美赛模拟赛竞赛题目\\竞赛题目\\B题：炼钢厂钢包周转与排产优化问题\\work\\final_metrics.json (241137 bytes)",
+        "[OK] All 19 cross-module checks passed: {\"q0_unique_heats_1278\": true, \"q0_ef_crane_order\": true, \"q0_three_way_hours_consistent\": true, \"q0_three_way_pct_consistent\": true, \"q0_ladles_26\": true, \"q1_all_windows_feasible\": true, \"q1_zero_cast_breaks\": true, \"q1_zero_crane_crossings\": true, \"q1_zero_machine_overlaps\": true, \"q1_cache_traj_non_crossing\": true, \"q1_cache_feasible\": true, \"q2_time_unit_minute\": true, \"q2_q3_b_star_aligned\": true, \"q3_52_windows_1137_heats\": true, \"e1_funnel_6_steps_and_26BD6651\": true, \"e3_52_windows_1137_heats_all_safe\": true, \"e3_gantt_W18_feasible_non_crossing\": true, \"e4_oof_1254_hgbr_beats_baselines\": true, \"e5_5_caps_and_e6_ranking_preserved\": true}"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "command": "D:\\anaconda3\\python.exe D:\\大学\\美赛\\2027年电子科大美赛模拟赛竞赛题目\\竞赛题目\\B题：炼钢厂钢包周转与排产优化问题\\code\\plot_all.py",
+      "returncode": 0,
+      "stdout_tail": [
+        "[zh] plot_process_q3_disturbance_stress -> ['process_q3_disturbance_stress.pdf', 'process_q3_disturbance_stress.svg', 'process_q3_disturbance_stress.png']",
+        "[zh] plot_fig6_q3_pareto -> ['fig6_q3_pareto.pdf', 'fig6_q3_pareto.svg', 'fig6_q3_pareto.png', 'result_q3_pareto_replay.pdf', 'result_q3_pareto_replay.svg', 'result_q3_pareto_replay.png']",
+        "[zh] plot_fig7_q1_52w_e1_dist -> ['fig7_q1_52w_e1_dist.pdf', 'fig7_q1_52w_e1_dist.svg', 'fig7_q1_52w_e1_dist.png']",
+        "[zh] plot_fig8_e4_e6_sensitivity -> ['fig8_e4_e6_sensitivity.pdf', 'fig8_e4_e6_sensitivity.svg', 'fig8_e4_e6_sensitivity.png']",
+        "[OK] Generated 126 figure files across figures/en and figures/zh."
+      ],
+      "stderr_tail": []
+    }
+  ],
+  "file_sha256": {
+    "附数据文件/1#LF.xlsx": "c982dbaa2f82886264729bf781534d00f968ab8e22a54a69b06b20c6fd40c2f7",
+    "附数据文件/1#RH.xlsx": "19bc686615a2e2c73b5a3680e4013f6628c82a019216d4b612da7940a2fa029b",
+    "附数据文件/1#连铸.xlsx": "1c3447b2b01bdb049b15d799501baac9a251a45e0d29d43413dbb70ba8cda004",
+    "附数据文件/2#RH.xlsx": "94e861297dabe2637b5b22797c97eec4b68dd27eab2f58be74aa24c091e02c1d",
+    "附数据文件/2#连铸.xlsx": "a095db4295f670b59f646a4409413b100d97235fd7d83f86fceeb6df65ffaff2",
+    "附数据文件/3#LF.xlsx": "1bd19d6012740d3b00f75982f7a77b7c10c651f5bfd11db3364015b6086c1df0",
+    "附数据文件/3#连铸.xlsx": "40daeba0fc2067a7c4d6fe1b46fe58ea9e7307db3b2defcdfbb903547a10716b",
+    "附数据文件/A炉.xlsx": "288e72721c184faabfb75465d0a80a7787a51d57660596a7b2ba5bc959e91f3a",
+    "附数据文件/B炉.xlsx": "f7170160c364e3c6eaa700861d5e398f8161f3d2e1c4aa841846632a7fe07e45",
+    "附数据文件/C炉.xlsx": "ca06e5d994b9c1e6af21b556a47e20dd6fbd98f264f19d179c7d7b58f4bc42ec",
+    "附数据文件/出钢计划表单.xls": "6646d78d49bd92005d58f82e3b52a0090b7ed024a110dec4c15d0d6482258817",
+    "附数据文件/工序时间信息.xlsx": "dae5966eafb9476a604def7c54a205b7020440ed255e4664ccfb001e4929e16a",
+    "cleaned_data/clean_出钢计划.csv": "c3ecccb7f38503ba2cdd0232edb1795f3dc9d9293cb1538ef495f474d97de8c8",
+    "cleaned_data/clean_工序主表_全量.csv": "e18682fa740eb9471d2b666f28d0495ce96418b2334f888b2d280e9d1db8afe7",
+    "cleaned_data/clean_工序主表_完整因果链.csv": "e1cd6bc75d37e361de883eb3f4458a2bb90af5fa6ffdf7e07da9d0d60ebd1370",
+    "cleaned_data/clean_工序主表_最优填充.csv": "cf4527dffa81d828ad7dc64ce2a64c3feb149ea315afe751f3db6635a65272b0",
+    "cleaned_data/clean_计划实际偏差.csv": "9be73dcfb8cbac3d1b3882890c91b33645dca908f596d63f4a3dcbcc8cb7dd91",
+    "cleaned_data/填充方法对比结果.csv": "3315dae51f394bb468fafe67da0f31f552b92fcf5d367d7cc1489e37506c7e81",
+    "code/exp_e1_dist_funnel.py": "301ddda617934cc6dbd259fb84bec77c24877c1cfe52f9ab86d5dd02bb47531e",
+    "code/exp_e3_all52.py": "9f10d95a910e2ba2c2f28eb4e820aaa4b5e19b48fd0ed47313e159bacf27e899",
+    "code/exp_e4_ml_loop.py": "d8ac9431860efea8fa8c8d2dec35a03b741d5cfc99b12555d4ed9271e789fe0c",
+    "code/exp_e5_e6_robustness.py": "d6012ea73cf93988fb5fe2d872264895499e7388c1feaf9944daea26faaf3411",
+    "code/exp_q0_clean.py": "400c37ae7660dfda5a3f964360674412193b519da3799b32715cf9f51f8e4769",
+    "code/exp_q1_milp.py": "465405106c03817465e5ee26de607b92ca63c5cf43902496b636f4023ae148a2",
+    "code/exp_q2_robust.py": "6c41f50eaff317aba60cbd206c0d3ba870f206863037ebb3997ec6e9c4976ebe",
+    "code/exp_q3_reschedule.py": "ad281c70828a71956b8b11c8558b8c363cee5d64a69d7308138747b1ca157d44",
+    "code/merge_metrics.py": "efbc5e0d610328e3fc14c3e2cef0b016dcaab365f6d39050569d4d006ff90d31",
+    "code/plot_all.py": "92c1a11ae481fc5c6d18ba95f3306f0bf6c9167be542da0c59af183932243220",
+    "code/verify_p2.py": "8271a80b7095446f209551ed29ed3d9f466baf21511e5fafcf84d6e094da1baf",
+    "work/e1_metrics.json": "c49b4a52c518672e4ec91955e8b86f599d11cfe659ecc5a4723fac2cd2b62dba",
+    "work/e3_metrics.json": "81664588e9f90fb59c55564337ded9689baad948e10ec980a704592e07e7003c",
+    "work/e4_metrics.json": "cefe6f0583ea048090aec01dc0f45cf999020d04214c3a5ef73638c32d2b2922",
+    "work/e5_e6_metrics.json": "9f1c69cec7e04fb2964d5fba80f33fc7bf5e7adc59e16641454af791b092193a",
+    "work/final_metrics.json": "85c6a4bec1a22528d6337d0b82b874443d3cec246d781f427b084487ae4999cb",
+    "work/gantt_W18.json": "6bc6a6b7454bb9b6a27932ff57d1919cd2c1f37bbc6ab1a142ecafb36bc12f5d",
+    "work/q0_cache.json": "30e4f4ec31f6c17a87c829feed34862f3327566701f750feb2e81492a5c8dc62",
+    "work/q0_metrics.json": "2f5fab38e13e7ffacf258c0126e8a6e0361bd07a2c4d397b5d766011218f8699",
+    "work/q1_metrics.json": "6557e11923b2c0181eb5a208aa84ae28a83ac63c1aa78b5ebdcec54621fde210",
+    "work/q1_schedule_cache.json": "5dec2896a170e52e12c82a558ab8f74056d8e1a407c85789c777526c8d8a15b0",
+    "work/q2_cache.json": "2c8701f9bae804561e7fe77847eaa9fc53c578447e45d691b697c6694fd4b7b7",
+    "work/q2_metrics.json": "119766dcce8af4664fbfb8bd4e5b1535967068ecd17dd716c34a772eda680082",
+    "work/q3_cache.json": "b295f15d13d2012f8fdc93b73a424a48ad9b6b683477f1b582a96ed219695107",
+    "work/q3_metrics.json": "01c2ecbae2349c5f04f139d88bbcab44307780705af37ba0779967389063f4a0",
+    "work/clean_heats.parquet": "3b0934cf63d3fffcaae3491d72fa3137fc9c0dd137ca60737053ffebe116a2e4",
+    "reports/RESULTS_REPORT.md": "5b84f31e171cb36dece914f6bb966c2f9ce6871caafd5969be76213a9897dfae"
+  },
+  "figure_counts": {
+    "en_pdf": 21,
+    "en_svg": 21,
+    "en_png": 21,
+    "zh_pdf": 21,
+    "zh_svg": 21,
+    "zh_png": 21
+  }
+}

@@ -1,0 +1,979 @@
+{
+  "dataset_summary": {
+    "n_plan_raw": 1321,
+    "n_plan_valid": 1266,
+    "n_main_raw": 1355,
+    "n_unique_heats": 1278,
+    "n_matched_plan_in_heats": 1207,
+    "n_matched_plan_in_plan": 1207
+  },
+  "crane_roles_verified": {
+    "ef_450_order_west_to_east": [
+      "4#450",
+      "3#450",
+      "5#450"
+    ],
+    "gh_450_cranes": [
+      "1#450",
+      "2#450"
+    ],
+    "aux_150_cranes": [
+      "1#150",
+      "2#150",
+      "3#150",
+      "5#150",
+      "6#150"
+    ],
+    "ef_main_operation_counts": {
+      "4#450": 2998,
+      "3#450": 3117,
+      "5#450": 2097
+    },
+    "other_cranes_in_ef_main": {},
+    "by_table_column": {
+      "GH_hot_metal_crane": {
+        "2#450": 1243,
+        "1#450": 96
+      },
+      "BOF_AB_place_crane": {
+        "5#150": 845,
+        "3#150": 62,
+        "6#150": 5,
+        "3#450": 1,
+        "4#450": 1
+      },
+      "BOF_C_place_crane": {
+        "3#450": 204,
+        "4#450": 122,
+        "5#450": 97
+      },
+      "BOF_lift_crane": {
+        "4#450": 684,
+        "3#450": 368,
+        "5#450": 273
+      },
+      "BOF_slag_crane": {
+        "3#450": 591,
+        "5#450": 199,
+        "4#450": 161
+      },
+      "BOF_remnant_crane": {
+        "5#450": 178,
+        "3#450": 156,
+        "4#450": 30
+      },
+      "LF_place_crane": {
+        "4#450": 404,
+        "5#450": 290,
+        "3#450": 223
+      },
+      "LF_lift_crane": {
+        "5#450": 341,
+        "3#450": 125,
+        "4#450": 119
+      },
+      "RH_place_crane": {
+        "4#450": 390,
+        "3#450": 240,
+        "5#450": 20
+      },
+      "RH_lift_crane": {
+        "4#450": 338,
+        "3#450": 260,
+        "5#450": 50
+      },
+      "CC_place_crane": {
+        "4#450": 584,
+        "5#450": 316,
+        "3#450": 276
+      },
+      "CC_lift_crane": {
+        "3#450": 674,
+        "5#450": 333,
+        "4#450": 166
+      }
+    }
+  },
+  "bottleneck_diagnostics": {
+    "total_ef_crane_tasks": 4324,
+    "span_hours": 418.51,
+    "crane_utilization_pct": {
+      "4#450": 35.65,
+      "3#450": 47.13,
+      "5#450": 30.9,
+      "mean_3crane": 37.89
+    },
+    "simultaneous_busy_pct": {
+      "0_busy": 22.19,
+      "1_busy": 46.63,
+      "2_busy": 26.47,
+      "3_all_busy": 4.71,
+      "at_least_1_idle": 95.29
+    },
+    "queue_while_idle": {
+      "n_queue_events_gt1m": 3206,
+      "at_least_1_idle_mid_pct": 95.48,
+      "at_least_1_idle_start_pct": 93.26,
+      "by_stage": {
+        "BOF_lift": {
+          "count": 1091,
+          "at_least_1_idle_mid_pct": 94.23,
+          "at_least_1_idle_start_pct": 92.85,
+          "empty_conflict_pct": 88.91
+        },
+        "LF_lift": {
+          "count": 698,
+          "at_least_1_idle_mid_pct": 96.56,
+          "at_least_1_idle_start_pct": 93.84,
+          "empty_conflict_pct": 88.83
+        },
+        "RH_lift": {
+          "count": 424,
+          "at_least_1_idle_mid_pct": 94.81,
+          "at_least_1_idle_start_pct": 94.1,
+          "empty_conflict_pct": 90.57
+        },
+        "CC_empty_lift": {
+          "count": 993,
+          "at_least_1_idle_mid_pct": 96.37,
+          "at_least_1_idle_start_pct": 92.95,
+          "empty_conflict_pct": null
+        }
+      }
+    },
+    "empty_vs_heavy_conflict": {
+      "n_heavy_queue_events_gt1m": 2213,
+      "overlap_with_empty_return_pct": 89.2
+    },
+    "cc_early_arrival_mismatch": {
+      "n_cc_wait_gt2m": 1068,
+      "early_arrival_gt2m_pct": 84.74,
+      "n_cc_wait_gt0m": 1134,
+      "early_arrival_gt0m_pct": 80.42,
+      "n_same_seq_gt2m": 807,
+      "same_seq_early_arrival_pct": 93.68
+    }
+  },
+  "waiting_decomposition": {
+    "all_unique_heats": {
+      "three_way_breakdown": {
+        "intra_process_wait_hours": 931.85,
+        "intra_process_wait_pct": 39.44,
+        "crane_queue_hours": 1108.33,
+        "crane_queue_pct": 46.91,
+        "pure_transfer_hours": 322.36,
+        "pure_transfer_pct": 13.64,
+        "total_non_process_hours": 2362.54,
+        "total_wait_hours": 2040.18
+      },
+      "seven_segments": {
+        "bof_seat_wait": {
+          "label": "转炉座罐待钢",
+          "category": "intra_process",
+          "count": 1122,
+          "mean_min": 16.97,
+          "median_min": 12.17,
+          "p90_min": 48.44,
+          "total_hours": 317.36,
+          "share_of_wait_pct": 15.56,
+          "share_of_total_nonproc_pct": 13.43
+        },
+        "bof_lift_queue": {
+          "label": "转炉出钢后等吊",
+          "category": "crane_queue",
+          "count": 1094,
+          "mean_min": 20.76,
+          "median_min": 18.23,
+          "p90_min": 31.7,
+          "total_hours": 378.43,
+          "share_of_wait_pct": 18.55,
+          "share_of_total_nonproc_pct": 16.02
+        },
+        "lf_standby_wait": {
+          "label": "LF待机位等待",
+          "category": "intra_process",
+          "count": 603,
+          "mean_min": 18.75,
+          "median_min": 10.07,
+          "p90_min": 51.36,
+          "total_hours": 188.45,
+          "share_of_wait_pct": 9.24,
+          "share_of_total_nonproc_pct": 7.98
+        },
+        "lf_lift_queue": {
+          "label": "LF出站等吊",
+          "category": "crane_queue",
+          "count": 707,
+          "mean_min": 19.73,
+          "median_min": 17.35,
+          "p90_min": 31.33,
+          "total_hours": 232.53,
+          "share_of_wait_pct": 11.4,
+          "share_of_total_nonproc_pct": 9.84
+        },
+        "rh_lift_queue": {
+          "label": "RH出站等吊",
+          "category": "crane_queue",
+          "count": 427,
+          "mean_min": 20.13,
+          "median_min": 17.1,
+          "p90_min": 31.18,
+          "total_hours": 143.27,
+          "share_of_wait_pct": 7.02,
+          "share_of_total_nonproc_pct": 6.06
+        },
+        "cc_accept_wait": {
+          "label": "连铸接受位等待",
+          "category": "intra_process",
+          "count": 1222,
+          "mean_min": 20.92,
+          "median_min": 12.49,
+          "p90_min": 55.55,
+          "total_hours": 426.04,
+          "share_of_wait_pct": 20.88,
+          "share_of_total_nonproc_pct": 18.03
+        },
+        "cc_empty_lift_queue": {
+          "label": "连铸停浇等吊",
+          "category": "crane_queue",
+          "count": 1007,
+          "mean_min": 21.1,
+          "median_min": 18.18,
+          "p90_min": 36.75,
+          "total_hours": 354.1,
+          "share_of_wait_pct": 17.36,
+          "share_of_total_nonproc_pct": 14.99
+        }
+      },
+      "pure_transfer_segments": {
+        "bof_to_refine": {
+          "label": "转炉->精炼",
+          "count": 1232,
+          "mean_min": 6.19,
+          "median_min": 5.42,
+          "total_hours": 127.2
+        },
+        "refine_to_refine": {
+          "label": "精炼1->精炼2",
+          "count": 197,
+          "mean_min": 6.77,
+          "median_min": 6.27,
+          "total_hours": 22.23
+        },
+        "refine_to_cc_incl_derived_lf_cc": {
+          "label": "精炼->连铸(含派生LF->CC)",
+          "count": 1219,
+          "mean_min": 5.56,
+          "median_min": 4.35,
+          "total_hours": 112.86
+        },
+        "cc_empty_to_slag": {
+          "label": "空包吊起->翻渣",
+          "count": 906,
+          "mean_min": 3.98,
+          "median_min": 2.29,
+          "total_hours": 60.06
+        }
+      }
+    },
+    "strict8_repaired_subset": {
+      "three_way_breakdown": {
+        "intra_process_wait_hours": 422.6,
+        "intra_process_wait_pct": 26.19,
+        "crane_queue_hours": 959.54,
+        "crane_queue_pct": 59.47,
+        "pure_transfer_hours": 231.45,
+        "pure_transfer_pct": 14.34,
+        "total_non_process_hours": 1613.59,
+        "total_wait_hours": 1382.13
+      },
+      "seven_segments": {
+        "bof_seat_wait": {
+          "label": "转炉座罐待钢",
+          "category": "intra_process",
+          "count": 850,
+          "mean_min": 12.52,
+          "median_min": 10.57,
+          "p90_min": 25.87,
+          "total_hours": 177.34,
+          "share_of_wait_pct": 12.83,
+          "share_of_total_nonproc_pct": 10.99
+        },
+        "bof_lift_queue": {
+          "label": "转炉出钢后等吊",
+          "category": "crane_queue",
+          "count": 911,
+          "mean_min": 20.36,
+          "median_min": 18.0,
+          "p90_min": 30.82,
+          "total_hours": 309.19,
+          "share_of_wait_pct": 22.37,
+          "share_of_total_nonproc_pct": 19.16
+        },
+        "lf_standby_wait": {
+          "label": "LF待机位等待",
+          "category": "intra_process",
+          "count": 464,
+          "mean_min": 10.46,
+          "median_min": 6.03,
+          "p90_min": 25.94,
+          "total_hours": 80.87,
+          "share_of_wait_pct": 5.85,
+          "share_of_total_nonproc_pct": 5.01
+        },
+        "lf_lift_queue": {
+          "label": "LF出站等吊",
+          "category": "crane_queue",
+          "count": 645,
+          "mean_min": 19.64,
+          "median_min": 17.5,
+          "p90_min": 31.16,
+          "total_hours": 211.16,
+          "share_of_wait_pct": 15.28,
+          "share_of_total_nonproc_pct": 13.09
+        },
+        "rh_lift_queue": {
+          "label": "RH出站等吊",
+          "category": "crane_queue",
+          "count": 388,
+          "mean_min": 19.41,
+          "median_min": 17.06,
+          "p90_min": 30.38,
+          "total_hours": 125.5,
+          "share_of_wait_pct": 9.08,
+          "share_of_total_nonproc_pct": 7.78
+        },
+        "cc_accept_wait": {
+          "label": "连铸接受位等待",
+          "category": "intra_process",
+          "count": 911,
+          "mean_min": 10.83,
+          "median_min": 9.92,
+          "p90_min": 21.48,
+          "total_hours": 164.39,
+          "share_of_wait_pct": 11.89,
+          "share_of_total_nonproc_pct": 10.19
+        },
+        "cc_empty_lift_queue": {
+          "label": "连铸停浇等吊",
+          "category": "crane_queue",
+          "count": 901,
+          "mean_min": 20.89,
+          "median_min": 18.2,
+          "p90_min": 35.62,
+          "total_hours": 313.69,
+          "share_of_wait_pct": 22.7,
+          "share_of_total_nonproc_pct": 19.44
+        }
+      },
+      "pure_transfer_segments": {
+        "bof_to_refine": {
+          "label": "转炉->精炼",
+          "count": 905,
+          "mean_min": 6.11,
+          "median_min": 5.38,
+          "total_hours": 92.22
+        },
+        "refine_to_refine": {
+          "label": "精炼1->精炼2",
+          "count": 130,
+          "mean_min": 6.55,
+          "median_min": 6.27,
+          "total_hours": 14.18
+        },
+        "refine_to_cc_incl_derived_lf_cc": {
+          "label": "精炼->连铸(含派生LF->CC)",
+          "count": 911,
+          "mean_min": 5.38,
+          "median_min": 4.2,
+          "total_hours": 81.66
+        },
+        "cc_empty_to_slag": {
+          "label": "空包吊起->翻渣",
+          "count": 679,
+          "mean_min": 3.83,
+          "median_min": 2.28,
+          "total_hours": 43.38
+        }
+      }
+    }
+  },
+  "exp_0_1_calibers": {
+    "caliber_comparison": {
+      "total_unique_heats": 1278,
+      "4_anchor_monotonic_raw": {
+        "count": 1138,
+        "pct": 89.05,
+        "n_8h_windows": 52,
+        "heats_per_8h_win_mean": 21.87,
+        "heats_per_8h_win_min": 10,
+        "heats_per_8h_win_max": 26
+      },
+      "8_event_strict_raw": {
+        "count": 837,
+        "pct": 65.49
+      },
+      "8_event_strict_repaired_3m": {
+        "count": 911,
+        "pct": 71.28,
+        "heats_per_8h_win_mean": 17.52
+      },
+      "full_20event_causal_raw": {
+        "count": 465,
+        "pct": 36.38
+      },
+      "full_20event_causal_repaired_3m": {
+        "count": 690,
+        "pct": 53.99,
+        "recovered_by_3m_skew": 225
+      },
+      "8h_window_summary": {
+        "total_windows_17_5d": 52,
+        "heats_per_win_all_mean": 24.4,
+        "heats_per_win_all_median": 25.0,
+        "heats_per_win_all_min": 19,
+        "heats_per_win_all_max": 29
+      }
+    },
+    "tap_end_to_lift_vs_raw_field": {
+      "n_paired": 634,
+      "ts_diff_mean_min": 13.67,
+      "ts_diff_median_min": 17.39,
+      "ts_diff_pos_only_mean_min": 21.56,
+      "ts_diff_pos_only_median_min": 18.98,
+      "raw_car_to_lift_mean_min": 39.51,
+      "raw_car_to_lift_median_min": 38.17,
+      "mean_gap_raw_minus_ts_min": 25.85,
+      "median_gap_raw_minus_ts_min": 20.11
+    },
+    "plan_actual_match": {
+      "n_plan_raw": 1321,
+      "n_plan_valid": 1266,
+      "n_matched": 1207,
+      "match_rate_pct": 95.34,
+      "n_unique_heats": 1278,
+      "heats_with_plan_pct": 94.44
+    }
+  },
+  "exp_0_2_routes": {
+    "仅LF": {
+      "count": 642,
+      "share_pct": 50.23,
+      "metrics": {
+        "bof_tap_min": {
+          "label": "转炉出钢",
+          "n": 619,
+          "mean": 5.55,
+          "std": 1.71,
+          "median": 5.57,
+          "p10": 3.95,
+          "p90": 7.12
+        },
+        "t_bof_ref_min": {
+          "label": "转炉->精炼转运",
+          "n": 628,
+          "mean": 6.44,
+          "std": 3.3,
+          "median": 5.67,
+          "p10": 4.73,
+          "p90": 8.84
+        },
+        "lf_proc_min": {
+          "label": "LF处理",
+          "n": 633,
+          "mean": 37.37,
+          "std": 11.92,
+          "median": 35.57,
+          "p10": 27.97,
+          "p90": 46.43
+        },
+        "lf_stay_min": {
+          "label": "LF总停留",
+          "n": 630,
+          "mean": 61.57,
+          "std": 17.62,
+          "median": 59.31,
+          "p10": 44.38,
+          "p90": 80.31
+        },
+        "t_ref_cc_min": {
+          "label": "精炼->连铸转运",
+          "n": 631,
+          "mean": 5.7,
+          "std": 3.53,
+          "median": 4.42,
+          "p10": 3.03,
+          "p90": 9.93
+        },
+        "cc_cast_min": {
+          "label": "连铸浇铸",
+          "n": 630,
+          "mean": 39.88,
+          "std": 4.26,
+          "median": 39.04,
+          "p10": 35.72,
+          "p90": 45.06
+        },
+        "temp_drop_win_min": {
+          "label": "出钢结束->开浇温降窗",
+          "n": 621,
+          "mean": 107.72,
+          "std": 27.43,
+          "median": 101.9,
+          "p10": 82.82,
+          "p90": 139.47
+        }
+      }
+    },
+    "仅RH": {
+      "count": 385,
+      "share_pct": 30.13,
+      "metrics": {
+        "bof_tap_min": {
+          "label": "转炉出钢",
+          "n": 355,
+          "mean": 5.55,
+          "std": 1.26,
+          "median": 5.5,
+          "p10": 4.27,
+          "p90": 7.03
+        },
+        "t_bof_ref_min": {
+          "label": "转炉->精炼转运",
+          "n": 378,
+          "mean": 5.52,
+          "std": 2.24,
+          "median": 4.97,
+          "p10": 4.02,
+          "p90": 7.71
+        },
+        "rh_proc_min": {
+          "label": "RH处理",
+          "n": 385,
+          "mean": 39.54,
+          "std": 6.83,
+          "median": 39.48,
+          "p10": 30.49,
+          "p90": 47.39
+        },
+        "rh_stay_min": {
+          "label": "RH总停留",
+          "n": 378,
+          "mean": 47.16,
+          "std": 22.08,
+          "median": 53.67,
+          "p10": 10.08,
+          "p90": 68.03
+        },
+        "t_ref_cc_min": {
+          "label": "精炼->连铸转运",
+          "n": 382,
+          "mean": 5.16,
+          "std": 2.79,
+          "median": 3.93,
+          "p10": 2.9,
+          "p90": 9.33
+        },
+        "cc_cast_min": {
+          "label": "连铸浇铸",
+          "n": 381,
+          "mean": 44.45,
+          "std": 4.97,
+          "median": 43.98,
+          "p10": 39.42,
+          "p90": 49.4
+        },
+        "temp_drop_win_min": {
+          "label": "出钢结束->开浇温降窗",
+          "n": 359,
+          "mean": 106.7,
+          "std": 19.69,
+          "median": 103.32,
+          "p10": 85.26,
+          "p90": 136.29
+        }
+      }
+    },
+    "LF->RH": {
+      "count": 120,
+      "share_pct": 9.39,
+      "metrics": {
+        "bof_tap_min": {
+          "label": "转炉出钢",
+          "n": 102,
+          "mean": 5.6,
+          "std": 1.38,
+          "median": 5.48,
+          "p10": 3.87,
+          "p90": 7.53
+        },
+        "t_bof_ref_min": {
+          "label": "转炉->精炼转运",
+          "n": 100,
+          "mean": 7.16,
+          "std": 3.47,
+          "median": 6.05,
+          "p10": 5.0,
+          "p90": 10.41
+        },
+        "lf_proc_min": {
+          "label": "LF处理",
+          "n": 93,
+          "mean": 40.9,
+          "std": 9.96,
+          "median": 41.35,
+          "p10": 28.31,
+          "p90": 52.1
+        },
+        "lf_stay_min": {
+          "label": "LF总停留",
+          "n": 106,
+          "mean": 63.4,
+          "std": 16.17,
+          "median": 62.86,
+          "p10": 45.43,
+          "p90": 84.5
+        },
+        "rh_proc_min": {
+          "label": "RH处理",
+          "n": 99,
+          "mean": 38.08,
+          "std": 9.64,
+          "median": 37.28,
+          "p10": 27.7,
+          "p90": 49.57
+        },
+        "rh_stay_min": {
+          "label": "RH总停留",
+          "n": 64,
+          "mean": 50.49,
+          "std": 21.87,
+          "median": 53.11,
+          "p10": 13.98,
+          "p90": 66.36
+        },
+        "t_ref_ref_min": {
+          "label": "精炼间转运",
+          "n": 81,
+          "mean": 6.55,
+          "std": 5.31,
+          "median": 5.58,
+          "p10": 2.83,
+          "p90": 10.58
+        },
+        "t_ref_cc_min": {
+          "label": "精炼->连铸转运",
+          "n": 88,
+          "mean": 6.95,
+          "std": 3.41,
+          "median": 6.26,
+          "p10": 3.15,
+          "p90": 12.29
+        },
+        "cc_cast_min": {
+          "label": "连铸浇铸",
+          "n": 116,
+          "mean": 38.98,
+          "std": 4.74,
+          "median": 38.73,
+          "p10": 32.97,
+          "p90": 44.46
+        },
+        "temp_drop_win_min": {
+          "label": "出钢结束->开浇温降窗",
+          "n": 103,
+          "mean": 162.14,
+          "std": 35.41,
+          "median": 168.83,
+          "p10": 109.98,
+          "p90": 199.78
+        }
+      }
+    },
+    "RH->LF": {
+      "count": 127,
+      "share_pct": 9.94,
+      "metrics": {
+        "bof_tap_min": {
+          "label": "转炉出钢",
+          "n": 116,
+          "mean": 5.41,
+          "std": 1.29,
+          "median": 5.24,
+          "p10": 4.53,
+          "p90": 6.82
+        },
+        "t_bof_ref_min": {
+          "label": "转炉->精炼转运",
+          "n": 126,
+          "mean": 6.24,
+          "std": 5.3,
+          "median": 4.97,
+          "p10": 4.01,
+          "p90": 8.96
+        },
+        "lf_proc_min": {
+          "label": "LF处理",
+          "n": 121,
+          "mean": 40.3,
+          "std": 9.28,
+          "median": 39.9,
+          "p10": 31.2,
+          "p90": 49.18
+        },
+        "lf_stay_min": {
+          "label": "LF总停留",
+          "n": 118,
+          "mean": 68.03,
+          "std": 18.67,
+          "median": 65.26,
+          "p10": 53.19,
+          "p90": 85.87
+        },
+        "rh_proc_min": {
+          "label": "RH处理",
+          "n": 118,
+          "mean": 36.64,
+          "std": 10.88,
+          "median": 35.04,
+          "p10": 25.5,
+          "p90": 50.67
+        },
+        "rh_stay_min": {
+          "label": "RH总停留",
+          "n": 113,
+          "mean": 49.98,
+          "std": 22.69,
+          "median": 52.17,
+          "p10": 13.59,
+          "p90": 74.97
+        },
+        "t_ref_ref_min": {
+          "label": "精炼间转运",
+          "n": 116,
+          "mean": 6.92,
+          "std": 3.16,
+          "median": 6.58,
+          "p10": 4.05,
+          "p90": 10.46
+        },
+        "t_ref_cc_min": {
+          "label": "精炼->连铸转运",
+          "n": 118,
+          "mean": 5.01,
+          "std": 2.17,
+          "median": 4.31,
+          "p10": 2.92,
+          "p90": 7.62
+        },
+        "cc_cast_min": {
+          "label": "连铸浇铸",
+          "n": 127,
+          "mean": 41.89,
+          "std": 4.15,
+          "median": 41.3,
+          "p10": 37.12,
+          "p90": 48.78
+        },
+        "temp_drop_win_min": {
+          "label": "出钢结束->开浇温降窗",
+          "n": 117,
+          "mean": 178.4,
+          "std": 29.59,
+          "median": 179.47,
+          "p10": 147.02,
+          "p90": 211.33
+        }
+      }
+    }
+  },
+  "exp_0_3_ladle_and_cars": {
+    "total_unique_ladles_in_plant": 26,
+    "ladle_ids": [
+      "1.0",
+      "11.0",
+      "14.0",
+      "15.0",
+      "16.0",
+      "19.0",
+      "2.0",
+      "20.0",
+      "21.0",
+      "22.0",
+      "23.0",
+      "24.0",
+      "25.0",
+      "26.0",
+      "28.0",
+      "29.0",
+      "3.0",
+      "31.0",
+      "32.0",
+      "33.0",
+      "34.0",
+      "35.0",
+      "6.0",
+      "7.0",
+      "8.0",
+      "9.0"
+    ],
+    "hot_circulation_ladles": {
+      "cycle_duration_median_h": 4.46,
+      "concurrent_mean": 13.87,
+      "concurrent_peak": 17,
+      "ge_24_pct": 0.0
+    },
+    "rolling_24h_active_ladles": {
+      "mean": 17.82,
+      "peak": 21,
+      "ge_24_pct": 0.0
+    },
+    "transition_cars_1_2_3": {
+      "n_recorded_car_trips": 1526,
+      "concurrent_mean": 0.908,
+      "concurrent_peak": 4,
+      "occupancy_dist_pct": {
+        "0": 33.57,
+        "1": 44.42,
+        "2": 19.07,
+        "3": 2.69,
+        "4": 0.04
+      },
+      "ge_3_cars_busy_pct": 2.73
+    }
+  },
+  "exp_0_4_hgbr_quantile": {
+    "lf_proc_min": {
+      "label": "LF处理时间(min)",
+      "n_total": 847,
+      "n_train": 592,
+      "n_test": 255,
+      "train_mean": 37.83,
+      "test_mean": 38.98,
+      "global_mean_baseline": {
+        "mae": 6.839,
+        "rmse": 11.951,
+        "coverage_pi80_q10_q90_pct": 83.14,
+        "coverage_upper_q90_pct": 90.98,
+        "avg_interval_width_min": 19.82,
+        "pinball_q90": 2.129
+      },
+      "route_stratified_baseline": {
+        "mae": 6.673,
+        "rmse": 11.882,
+        "coverage_pi80_q10_q90_pct": 82.35,
+        "coverage_upper_q90_pct": 90.98,
+        "avg_interval_width_min": 19.35,
+        "pinball_q90": 2.101
+      },
+      "hgbr_conditional": {
+        "mae": 6.966,
+        "rmse": 11.876,
+        "coverage_pi80_q10_q90_pct": 71.37,
+        "coverage_upper_q90_pct": 83.92,
+        "avg_interval_width_min": 17.37,
+        "pinball_q90": 2.207,
+        "median_mae": 6.856
+      }
+    },
+    "rh_proc_min": {
+      "label": "RH处理时间(min)",
+      "n_total": 602,
+      "n_train": 421,
+      "n_test": 181,
+      "train_mean": 37.91,
+      "test_mean": 40.64,
+      "global_mean_baseline": {
+        "mae": 6.634,
+        "rmse": 9.146,
+        "coverage_pi80_q10_q90_pct": 78.45,
+        "coverage_upper_q90_pct": 83.98,
+        "avg_interval_width_min": 19.13,
+        "pinball_q90": 1.894
+      },
+      "route_stratified_baseline": {
+        "mae": 6.584,
+        "rmse": 9.265,
+        "coverage_pi80_q10_q90_pct": 79.56,
+        "coverage_upper_q90_pct": 83.43,
+        "avg_interval_width_min": 18.87,
+        "pinball_q90": 1.924
+      },
+      "hgbr_conditional": {
+        "mae": 6.39,
+        "rmse": 9.082,
+        "coverage_pi80_q10_q90_pct": 62.98,
+        "coverage_upper_q90_pct": 72.38,
+        "avg_interval_width_min": 12.98,
+        "pinball_q90": 2.243,
+        "median_mae": 6.394
+      }
+    },
+    "cc_cast_min": {
+      "label": "连铸浇铸时间(min)",
+      "n_total": 1254,
+      "n_train": 877,
+      "n_test": 377,
+      "train_mean": 41.74,
+      "test_mean": 40.57,
+      "global_mean_baseline": {
+        "mae": 3.79,
+        "rmse": 5.285,
+        "coverage_pi80_q10_q90_pct": 76.66,
+        "coverage_upper_q90_pct": 95.23,
+        "avg_interval_width_min": 11.79,
+        "pinball_q90": 1.074
+      },
+      "route_stratified_baseline": {
+        "mae": 3.284,
+        "rmse": 4.818,
+        "coverage_pi80_q10_q90_pct": 76.13,
+        "coverage_upper_q90_pct": 95.49,
+        "avg_interval_width_min": 10.43,
+        "pinball_q90": 1.01
+      },
+      "hgbr_conditional": {
+        "mae": 2.994,
+        "rmse": 4.52,
+        "coverage_pi80_q10_q90_pct": 66.31,
+        "coverage_upper_q90_pct": 88.86,
+        "avg_interval_width_min": 7.11,
+        "pinball_q90": 0.903,
+        "median_mae": 2.976
+      }
+    },
+    "tap_delay_min": {
+      "label": "出钢延迟风险(min)",
+      "n_total": 1119,
+      "n_train": 783,
+      "n_test": 336,
+      "train_mean": 13.69,
+      "test_mean": 11.68,
+      "global_mean_baseline": {
+        "mae": 16.056,
+        "rmse": 21.507,
+        "coverage_pi80_q10_q90_pct": 80.95,
+        "coverage_upper_q90_pct": 92.86,
+        "avg_interval_width_min": 49.92,
+        "pinball_q90": 3.425
+      },
+      "route_stratified_baseline": {
+        "mae": 15.439,
+        "rmse": 21.318,
+        "coverage_pi80_q10_q90_pct": 78.87,
+        "coverage_upper_q90_pct": 91.37,
+        "avg_interval_width_min": 48.08,
+        "pinball_q90": 3.451
+      },
+      "hgbr_conditional": {
+        "mae": 16.008,
+        "rmse": 21.613,
+        "coverage_pi80_q10_q90_pct": 67.56,
+        "coverage_upper_q90_pct": 85.42,
+        "avg_interval_width_min": 36.66,
+        "pinball_q90": 3.53,
+        "median_mae": 16.082
+      }
+    }
+  }
+}
