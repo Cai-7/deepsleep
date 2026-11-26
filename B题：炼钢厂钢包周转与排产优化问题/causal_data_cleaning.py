@@ -230,6 +230,177 @@ def build_causal_identity_map(
     return pd.DataFrame(records.values())
 
 
+def deduplicate_main_by_heat_id(df_main: pd.DataFrame) -> pd.DataFrame:
+    """
+    综合主表按 `熔炼号` 去重：
+    1. 剔除无有效熔炼号的空记录（如仅含空罐座罐的5条占位行）；
+    2. 对重复熔炼号，按“核心因果时间戳最完整、最新时间戳最大、非空字段最多”的因果原则保留唯一炉次。
+    """
+    raw_n = len(df_main)
+    df = df_main.copy()
+    df["熔炼号"] = df["熔炼号"].astype(str).str.strip()
+    valid_mask = df["熔炼号"].notna() & (df["熔炼号"] != "") & (df["熔炼号"].str.lower() != "nan")
+    df = df[valid_mask].copy()
+
+    avail_ts = [c for c in CAUSAL_TIME_CHAIN if c in df.columns]
+    ts_df = pd.DataFrame({c: safe_to_datetime(df[c]) for c in avail_ts}, index=df.index)
+    df["_core_ts_cnt"] = ts_df.notna().sum(axis=1)
+    df["_latest_ts"] = ts_df.max(axis=1)
+    df["_non_null_cnt"] = df.notna().sum(axis=1)
+
+    df = df.sort_values(
+        by=["_core_ts_cnt", "_latest_ts", "_non_null_cnt"],
+        ascending=[False, False, False],
+        na_position="last",
+    )
+    df_dedup = df.drop_duplicates(subset=["熔炼号"], keep="first").drop(
+        columns=["_core_ts_cnt", "_latest_ts", "_non_null_cnt"]
+    ).reset_index(drop=True)
+    print(f"[主表去重] 原始 {raw_n} 条 -> 剔除无效熔炼号并去重后 {len(df_dedup)} 条唯一炉次")
+    return df_dedup
+
+
+def backfill_cc_return_fields(df_main: pd.DataFrame, df_cc: pd.DataFrame) -> pd.DataFrame:
+    """从 1#/2#/3#连铸.xlsx 按熔炼号补齐主表缺失的空包回程字段。"""
+    if df_cc.empty:
+        return df_main
+    cc = df_cc.copy()
+    cc["熔炼号"] = cc["熔炼号"].astype(str).str.strip()
+    cc = cc[cc["熔炼号"].notna() & (cc["熔炼号"] != "") & (cc["熔炼号"].str.lower() != "nan")].copy()
+    cc["_nn"] = cc.notna().sum(axis=1)
+    cc = cc.sort_values("_nn", ascending=False).drop_duplicates(subset=["熔炼号"], keep="first").drop(columns=["_nn"])
+
+    col_map = {
+        "翻渣开始时间1": "翻渣开始时间",
+        "翻渣结束时间1": "翻渣结束时间",
+        "翻渣后重量1": "翻渣作业后空包重量",
+        "翻渣设备号1": "翻渣设备号",
+        "空罐放下过渡平车时间": "空罐放下过渡平车时间",
+    }
+    keep_cols = ["熔炼号"] + [src for src in col_map if src in cc.columns]
+    cc_sub = cc[keep_cols].rename(columns={src: f"_cc_{dst}" for src, dst in col_map.items() if src in cc.columns})
+
+    out = df_main.merge(cc_sub, on="熔炼号", how="left")
+    filled_stats = {}
+    for dst in set(col_map.values()):
+        helper = f"_cc_{dst}"
+        if helper in out.columns:
+            if dst not in out.columns:
+                out[dst] = np.nan
+            mask = out[dst].isna() & out[helper].notna()
+            filled_stats[dst] = int(mask.sum())
+            out.loc[mask, dst] = out.loc[mask, helper]
+            out = out.drop(columns=[helper])
+    print(f"[回程字段补齐] 从连铸分表按熔炼号回填: {filled_stats}")
+    return out
+
+
+def _get_ordered_chain_cols(row, bof_cols, lf_cols, rh_cols, tail_cols):
+    """根据单条炉次的 LF/RH 实际时间戳先后，返回动态精炼路线与有序时间列。"""
+    lf_times = [row[c] for c in lf_cols if pd.notna(row[c])]
+    rh_times = [row[c] for c in rh_cols if pd.notna(row[c])]
+    if lf_times and rh_times:
+        if min(rh_times) < min(lf_times):
+            return "RH->LF", bof_cols + rh_cols + lf_cols + tail_cols
+        return "LF->RH", bof_cols + lf_cols + rh_cols + tail_cols
+    if lf_times:
+        return "仅LF", bof_cols + lf_cols + tail_cols
+    if rh_times:
+        return "仅RH", bof_cols + rh_cols + tail_cols
+    return "无精炼记录", bof_cols + tail_cols
+
+
+def repair_clock_skew(df_main: pd.DataFrame, max_skew_minutes: float = 3.0) -> pd.DataFrame:
+    """
+    MES 跨系统钟差容忍修复：
+    对相邻因果节点倒挂 <= max_skew_minutes（默认3分钟）的微小偏差，向前微调（clip至前序时间），
+    并记录 `钟差微调标志` 与 `微调字段数`。
+    """
+    available_cols = [c for c in CAUSAL_TIME_CHAIN if c in df_main.columns]
+    for c in available_cols:
+        df_main[c] = safe_to_datetime(df_main[c])
+
+    bof_cols = [c for c in ["空罐放到转炉钢包车时间", "出钢开始时间", "出钢结束时间", "重罐吊起时间"] if c in df_main.columns]
+    lf_cols = [c for c in ["重罐落到LF待机位时间", "LF进处理位时间", "LF出处理位时间", "LF重罐吊起时间"] if c in df_main.columns]
+    rh_cols = [c for c in ["RH处理开始时间", "RH处理结束时间", "RH吊起时间"] if c in df_main.columns]
+    tail_cols = [c for c in [
+        "吊至连铸机时间", "开浇时间", "停浇时间", "空包在连铸位吊起时间",
+        "翻渣开始时间", "翻渣结束时间", "空罐放下过渡平车时间", "空罐放置热修位时间", "从热修位吊起时间"
+    ] if c in df_main.columns]
+
+    max_skew_sec = max_skew_minutes * 60.0
+    out = df_main.copy()
+    adj_flags = []
+    adj_counts = []
+
+    for idx, row in out.iterrows():
+        _, ordered_cols = _get_ordered_chain_cols(row, bof_cols, lf_cols, rh_cols, tail_cols)
+        prev_t = None
+        cnt = 0
+        for c in ordered_cols:
+            t = out.at[idx, c]
+            if pd.notna(t):
+                if prev_t is not None and t < prev_t:
+                    diff_sec = (prev_t - t).total_seconds()
+                    if diff_sec <= max_skew_sec:
+                        out.at[idx, c] = prev_t
+                        t = prev_t
+                        cnt += 1
+                prev_t = t
+        adj_flags.append(cnt > 0)
+        adj_counts.append(cnt)
+
+    out["钟差微调标志"] = adj_flags
+    out["微调字段数"] = adj_counts
+    print(f"[钟差容忍修复(<= {max_skew_minutes:.0f} 分钟)] 修复炉次数={sum(adj_flags)}, 累计微调字段数={sum(adj_counts)}")
+    return out
+
+
+def build_plan_actual_deviation(df_plan: pd.DataFrame, df_main: pd.DataFrame) -> pd.DataFrame:
+    """构建“计划 vs 实际”偏差表（分钟），供场景 3 延迟扰动建模使用。"""
+    p = df_plan.copy()
+    p["熔炼号"] = p["熔炼号"].astype(str).str.strip()
+    p = p.drop_duplicates(subset=["熔炼号"], keep="first")
+
+    m = df_main.copy()
+    m["熔炼号"] = m["熔炼号"].astype(str).str.strip()
+
+    plan_cols = [
+        c for c in [
+            "熔炼号", "计划号", "连连浇号", "转炉设备号", "连铸机号", "精炼路径",
+            "转炉开始时间", "转炉结束时间", "浇铸开始时间", "浇铸结束时间"
+        ] if c in p.columns
+    ]
+    actual_cols = [
+        c for c in [
+            "熔炼号", "转炉设备号", "连铸机设备号", "精炼路线推断",
+            "出钢开始时间", "出钢结束时间", "开浇时间", "停浇时间",
+            "核心流程完整且因果一致", "钟差微调标志"
+        ] if c in m.columns
+    ]
+
+    merged = p[plan_cols].merge(
+        m[actual_cols], on="熔炼号", how="left", suffixes=("_计划", "_实际")
+    )
+    merged["匹配实际标志"] = merged["出钢开始时间"].notna() | merged["开浇时间"].notna()
+
+    pairs = [
+        ("出钢开始时间", "转炉开始时间", "出钢开始偏差_分"),
+        ("出钢结束时间", "转炉结束时间", "出钢结束偏差_分"),
+        ("开浇时间", "浇铸开始时间", "开浇偏差_分"),
+        ("停浇时间", "浇铸结束时间", "停浇偏差_分"),
+    ]
+    for act_c, plan_c, dev_c in pairs:
+        if act_c in merged.columns and plan_c in merged.columns:
+            t_act = safe_to_datetime(merged[act_c])
+            t_plan = safe_to_datetime(merged[plan_c])
+            merged[dev_c] = (t_act - t_plan).dt.total_seconds() / 60.0
+
+    n_matched = int(merged["匹配实际标志"].sum())
+    print(f"[计划vs实际偏差表] 计划 {len(merged)} 条, 匹配实际 {n_matched} 条 ({n_matched/len(merged)*100:.1f}%)")
+    return merged
+
+
 def check_causal_monotonicity(df_main: pd.DataFrame) -> pd.DataFrame:
     """
     前向因果时序校验（支持 LF->RH 与 RH->LF 两种双向精炼路线）：
@@ -337,35 +508,50 @@ def causal_rolling_imputation(df_main: pd.DataFrame, window: int = 30) -> pd.Dat
 
 
 def main():
-    print("=== 开始执行 B 题前向因果数据清洗 ===")
+    print("=== 开始执行 B 题前向因果数据清洗（含4项补充清洗） ===")
     df_plan = load_and_clean_plan()
     df_bof, df_lf, df_rh, df_cc = load_device_tables()
 
-    # 读取综合主表
+    # 读取综合主表并按熔炼号去重（1,355 -> 1,278）
     main_path = DATA_DIR / "工序时间信息.xlsx"
-    df_main = read_excel_auto(main_path)
-    df_main["熔炼号"] = df_main["熔炼号"].astype(str).str.strip()
-    print(f"[主表] 工序时间信息共 {len(df_main)} 条")
+    df_main_raw = read_excel_auto(main_path)
+    print(f"[主表] 工序时间信息原始共 {len(df_main_raw)} 条")
+    df_main = deduplicate_main_by_heat_id(df_main_raw)
+
+    # 从连铸分表补齐空包回程字段
+    df_main = backfill_cc_return_fields(df_main, df_cc)
 
     # 1. 因果实体对齐
     df_id = build_causal_identity_map(df_bof, df_lf, df_rh, df_cc)
     df_merged = df_main.merge(df_id, on="熔炼号", how="left")
 
-    # 2. 前向因果时序校验
-    df_checked = check_causal_monotonicity(df_merged)
-    n_bad = (df_checked["因果时序异常"] != "").sum()
-    n_ok = df_checked["核心流程完整且因果一致"].sum()
-    print(f"[因果校验] 时序倒挂异常 {n_bad} 条 | 核心流程完整且因果一致 {n_ok} 条")
+    # 2. 前向因果时序校验（原始未微调对比统计）
+    df_orig_checked = check_causal_monotonicity(df_merged.copy())
+    n_bad_orig = int((df_orig_checked["因果时序异常"] != "").sum())
+    n_ok_orig = int(df_orig_checked["核心流程完整且因果一致"].sum())
+    print(f"[因果校验-微调前] 时序倒挂异常 {n_bad_orig} 条 | 核心流程完整且因果一致 {n_ok_orig} 条")
 
-    # 3. 前向因果滚动耗时参考
+    # 3. MES 跨系统钟差容忍修复（<= 3 分钟）并复检因果一致性
+    df_repaired = repair_clock_skew(df_merged, max_skew_minutes=3.0)
+    df_checked = check_causal_monotonicity(df_repaired)
+    df_checked["原始因果一致(未微调)"] = df_orig_checked["核心流程完整且因果一致"].values
+    n_bad = int((df_checked["因果时序异常"] != "").sum())
+    n_ok = int(df_checked["核心流程完整且因果一致"].sum())
+    print(f"[因果校验-微调后] 时序倒挂异常 {n_bad} 条 | 核心流程完整且因果一致 {n_ok} 条 (净回收 +{n_ok - n_ok_orig} 条)")
+
+    # 4. 前向因果滚动耗时参考
     df_final = causal_rolling_imputation(df_checked, window=30)
 
-    # 4. 导出清洗结果
+    # 5. 构建“计划 vs 实际”偏差表（供场景 3 使用）
+    df_dev = build_plan_actual_deviation(df_plan, df_final)
+
+    # 6. 导出清洗结果
     df_plan.to_csv(OUT_DIR / "clean_出钢计划.csv", index=False, encoding="utf-8-sig")
     df_final.to_csv(OUT_DIR / "clean_工序主表_全量.csv", index=False, encoding="utf-8-sig")
     df_final[df_final["核心流程完整且因果一致"]].to_csv(
         OUT_DIR / "clean_工序主表_完整因果链.csv", index=False, encoding="utf-8-sig"
     )
+    df_dev.to_csv(OUT_DIR / "clean_计划实际偏差.csv", index=False, encoding="utf-8-sig")
     print(f"=== 清洗完成！结果已保存至 {OUT_DIR} ===")
 
 
